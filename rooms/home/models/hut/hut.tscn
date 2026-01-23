@@ -1,0 +1,490 @@
+[gd_scene load_steps=14 format=3 uid="uid://dng6kycondjiw"]
+
+[ext_resource type="PackedScene" uid="uid://djodynjhl472p" path="res://rooms/home/models/hut/tmaod-hut.gltf" id="1_xvwbn"]
+[ext_resource type="Script" uid="uid://br18pnpmhfj7w" path="res://rooms/home/models/hut/hut.gd" id="2_vjwhx"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_vjwhx"]
+data = PackedVector3Array(1.125, 0.3125, -1.1875, 1.125, 0.1875, 1.1875, 1.125, 0.3125, 1.1875, 1.125, 0.3125, -1.1875, 1.125, 0.1875, -1.1875, 1.125, 0.1875, 1.1875, -1.125, 0.1875, 1.1875, -1.125, 0.3125, -1.1875, -1.125, 0.3125, 1.1875, -1.125, 0.1875, 1.1875, -1.125, 0.1875, -1.1875, -1.125, 0.3125, -1.1875, -1.125, 0.3125, 1.1875, 1.125, 0.3125, -1.1875, 1.125, 0.3125, 1.1875, -1.125, 0.3125, 1.1875, -1.125, 0.3125, -1.1875, 1.125, 0.3125, -1.1875, 1.125, 0.1875, -1.1875, -1.125, 0.1875, 1.1875, 1.125, 0.1875, 1.1875, 1.125, 0.1875, -1.1875, -1.125, 0.1875, -1.1875, -1.125, 0.1875, 1.1875, 1.125, 0.1875, 1.1875, -1.125, 0.3125, 1.1875, 1.125, 0.3125, 1.1875, 1.125, 0.1875, 1.1875, -1.125, 0.1875, 1.1875, -1.125, 0.3125, 1.1875, -1.125, 0.3125, -1.1875, 1.125, 0.1875, -1.1875, 1.125, 0.3125, -1.1875, -1.125, 0.3125, -1.1875, -1.125, 0.1875, -1.1875, 1.125, 0.1875, -1.1875)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_hfd5v"]
+data = PackedVector3Array(1.125, 0.8125, -0.0625, 1.125, -0.3125, 0.0625, 1.125, 0.8125, 0.0625, 1.125, 0.8125, -0.0625, 1.125, -0.3125, -0.0625, 1.125, -0.3125, 0.0625, -1.125, -0.3125, 0.0625, -1.125, 0.8125, -0.0625, -1.125, 0.8125, 0.0625, -1.125, -0.3125, 0.0625, -1.125, -0.3125, -0.0625, -1.125, 0.8125, -0.0625, -1.125, 0.8125, 0.0625, 1.125, 0.8125, -0.0625, 1.125, 0.8125, 0.0625, -1.125, 0.8125, 0.0625, -1.125, 0.8125, -0.0625, 1.125, 0.8125, -0.0625, 1.125, -0.3125, -0.0625, -1.125, -0.3125, 0.0625, 1.125, -0.3125, 0.0625, 1.125, -0.3125, -0.0625, -1.125, -0.3125, -0.0625, -1.125, -0.3125, 0.0625, 1.125, -0.3125, 0.0625, -1.125, 0.8125, 0.0625, 1.125, 0.8125, 0.0625, 1.125, -0.3125, 0.0625, -1.125, -0.3125, 0.0625, -1.125, 0.8125, 0.0625, -1.125, 0.8125, -0.0625, 1.125, -0.3125, -0.0625, 1.125, 0.8125, -0.0625, -1.125, 0.8125, -0.0625, -1.125, -0.3125, -0.0625, 1.125, -0.3125, -0.0625)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_kq5dh"]
+data = PackedVector3Array(0.375, 0.8125, -0.0625, 0.375, -0.3125, 0.0625, 0.375, 0.8125, 0.0625, 0.375, 0.8125, -0.0625, 0.375, -0.3125, -0.0625, 0.375, -0.3125, 0.0625, -0.375, -0.3125, 0.0625, -0.375, 0.8125, -0.0625, -0.375, 0.8125, 0.0625, -0.375, -0.3125, 0.0625, -0.375, -0.3125, -0.0625, -0.375, 0.8125, -0.0625, -0.375, 0.8125, 0.0625, 0.375, 0.8125, -0.0625, 0.375, 0.8125, 0.0625, -0.375, 0.8125, 0.0625, -0.375, 0.8125, -0.0625, 0.375, 0.8125, -0.0625, 0.375, -0.3125, -0.0625, -0.375, -0.3125, 0.0625, 0.375, -0.3125, 0.0625, 0.375, -0.3125, -0.0625, -0.375, -0.3125, -0.0625, -0.375, -0.3125, 0.0625, 0.375, -0.3125, 0.0625, -0.375, 0.8125, 0.0625, 0.375, 0.8125, 0.0625, 0.375, -0.3125, 0.0625, -0.375, -0.3125, 0.0625, -0.375, 0.8125, 0.0625, -0.375, 0.8125, -0.0625, 0.375, -0.3125, -0.0625, 0.375, 0.8125, -0.0625, -0.375, 0.8125, -0.0625, -0.375, -0.3125, -0.0625, 0.375, -0.3125, -0.0625)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_48mh5"]
+data = PackedVector3Array(0.375, 0.8125, -0.0625, 0.375, -0.3125, 0.0625, 0.375, 0.8125, 0.0625, 0.375, 0.8125, -0.0625, 0.375, -0.3125, -0.0625, 0.375, -0.3125, 0.0625, -0.375, -0.3125, 0.0625, -0.375, 0.8125, -0.0625, -0.375, 0.8125, 0.0625, -0.375, -0.3125, 0.0625, -0.375, -0.3125, -0.0625, -0.375, 0.8125, -0.0625, -0.375, 0.8125, 0.0625, 0.375, 0.8125, -0.0625, 0.375, 0.8125, 0.0625, -0.375, 0.8125, 0.0625, -0.375, 0.8125, -0.0625, 0.375, 0.8125, -0.0625, 0.375, -0.3125, -0.0625, -0.375, -0.3125, 0.0625, 0.375, -0.3125, 0.0625, 0.375, -0.3125, -0.0625, -0.375, -0.3125, -0.0625, -0.375, -0.3125, 0.0625, 0.375, -0.3125, 0.0625, -0.375, 0.8125, 0.0625, 0.375, 0.8125, 0.0625, 0.375, -0.3125, 0.0625, -0.375, -0.3125, 0.0625, -0.375, 0.8125, 0.0625, -0.375, 0.8125, -0.0625, 0.375, -0.3125, -0.0625, 0.375, 0.8125, -0.0625, -0.375, 0.8125, -0.0625, -0.375, -0.3125, -0.0625, 0.375, -0.3125, -0.0625)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_rnwyw"]
+data = PackedVector3Array(0.25, 0.5, -0.0625, 0.25, 0, 0.0625, 0.25, 0.5, 0.0625, 0.25, 0.5, -0.0625, 0.25, 0, -0.0625, 0.25, 0, 0.0625, -0.25, 0, 0.0625, -0.25, 0.5, -0.0625, -0.25, 0.5, 0.0625, -0.25, 0, 0.0625, -0.25, 0, -0.0625, -0.25, 0.5, -0.0625, -0.25, 0.5, 0.0625, 0.25, 0.5, -0.0625, 0.25, 0.5, 0.0625, -0.25, 0.5, 0.0625, -0.25, 0.5, -0.0625, 0.25, 0.5, -0.0625, 0.25, 0, -0.0625, -0.25, 0, 0.0625, 0.25, 0, 0.0625, 0.25, 0, -0.0625, -0.25, 0, -0.0625, -0.25, 0, 0.0625, 0.25, 0, 0.0625, -0.25, 0.5, 0.0625, 0.25, 0.5, 0.0625, 0.25, 0, 0.0625, -0.25, 0, 0.0625, -0.25, 0.5, 0.0625, -0.25, 0.5, -0.0625, 0.25, 0, -0.0625, 0.25, 0.5, -0.0625, -0.25, 0.5, -0.0625, -0.25, 0, -0.0625, 0.25, 0, -0.0625)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_5mt3b"]
+data = PackedVector3Array(1.125, 0.8125, -0.0625, 1.125, -0.3125, 0.0625, 1.125, 0.8125, 0.0625, 1.125, 0.8125, -0.0625, 1.125, -0.3125, -0.0625, 1.125, -0.3125, 0.0625, -1.125, -0.3125, 0.0625, -1.125, 0.8125, -0.0625, -1.125, 0.8125, 0.0625, -1.125, -0.3125, 0.0625, -1.125, -0.3125, -0.0625, -1.125, 0.8125, -0.0625, -1.125, 0.8125, 0.0625, 1.125, 0.8125, -0.0625, 1.125, 0.8125, 0.0625, -1.125, 0.8125, 0.0625, -1.125, 0.8125, -0.0625, 1.125, 0.8125, -0.0625, 1.125, -0.3125, -0.0625, -1.125, -0.3125, 0.0625, 1.125, -0.3125, 0.0625, 1.125, -0.3125, -0.0625, -1.125, -0.3125, -0.0625, -1.125, -0.3125, 0.0625, 1.125, -0.3125, 0.0625, -1.125, 0.8125, 0.0625, 1.125, 0.8125, 0.0625, 1.125, -0.3125, 0.0625, -1.125, -0.3125, 0.0625, -1.125, 0.8125, 0.0625, -1.125, 0.8125, -0.0625, 1.125, -0.3125, -0.0625, 1.125, 0.8125, -0.0625, -1.125, 0.8125, -0.0625, -1.125, -0.3125, -0.0625, 1.125, -0.3125, -0.0625)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_egg1h"]
+data = PackedVector3Array(1.125, 0.8125, -0.0625, 1.125, -0.3125, 0.0625, 1.125, 0.8125, 0.0625, 1.125, 0.8125, -0.0625, 1.125, -0.3125, -0.0625, 1.125, -0.3125, 0.0625, -1.125, -0.3125, 0.0625, -1.125, 0.8125, -0.0625, -1.125, 0.8125, 0.0625, -1.125, -0.3125, 0.0625, -1.125, -0.3125, -0.0625, -1.125, 0.8125, -0.0625, -1.125, 0.8125, 0.0625, 1.125, 0.8125, -0.0625, 1.125, 0.8125, 0.0625, -1.125, 0.8125, 0.0625, -1.125, 0.8125, -0.0625, 1.125, 0.8125, -0.0625, 1.125, -0.3125, -0.0625, -1.125, -0.3125, 0.0625, 1.125, -0.3125, 0.0625, 1.125, -0.3125, -0.0625, -1.125, -0.3125, -0.0625, -1.125, -0.3125, 0.0625, 1.125, -0.3125, 0.0625, -1.125, 0.8125, 0.0625, 1.125, 0.8125, 0.0625, 1.125, -0.3125, 0.0625, -1.125, -0.3125, 0.0625, -1.125, 0.8125, 0.0625, -1.125, 0.8125, -0.0625, 1.125, -0.3125, -0.0625, 1.125, 0.8125, -0.0625, -1.125, 0.8125, -0.0625, -1.125, -0.3125, -0.0625, 1.125, -0.3125, -0.0625)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_w4a7v"]
+data = PackedVector3Array(1.125, -0.25, -1.1875, -1.125, -0.25, 1.1875, 1.125, -0.25, 1.1875, 1.125, -0.25, -1.1875, -1.125, -0.25, -1.1875, -1.125, -0.25, 1.1875, 1.125, -0.25, 1.1875, 0, 0.75, 0, 1.125, -0.25, -1.1875, -1.125, -0.25, 1.1875, 0, 0.75, 0, 1.125, -0.25, 1.1875, 1.125, -0.25, -1.1875, 0, 0.75, 0, -1.125, -0.25, -1.1875, -1.125, -0.25, -1.1875, 0, 0.75, 0, -1.125, -0.25, 1.1875)
+
+[sub_resource type="Animation" id="Animation_vjwhx"]
+resource_name = "launch"
+length = 0.65
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("floor:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, -0.1875, -0.3125), Vector3(32.781754, 8.196808, 37.514545)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("wall:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.6333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0.375, 0.8125), Vector3(0, 3.2352452, 24.201298)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("wall2:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.6333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.625, 0.375, -1.4375), Vector3(-0.625, 10.177566, -2.8199234)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("wall3:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.6333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.625, 0.375, -1.4375), Vector3(0.625, 10.177566, -2.8199234)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("wall4:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.6333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0.6875, -1.4375), Vector3(7.585267, 0.6875, 9.24395)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("wall5:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.6333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(1.0625, 0.375, -0.375), Vector3(13.207796, 5.9070463, 16.423164)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("wall6:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.6333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-1.0625, 0.375, -0.375), Vector3(-23.709608, 2.815607, 1.6161702)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("roof:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.6333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 1.4375, -0.3125), Vector3(-3.8970394, 4.5765743, 4.9143853)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("floor:rotation")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.6333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(1.0404083, -2.7791052, 0)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("wall:rotation")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.6333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.43074718, -2.844049, 3.1415927)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("wall2:rotation")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.6333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-2.4134238, 0, 0)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("wall3:rotation")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 0.6333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-2.4134238, 0, 0)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("wall4:rotation")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 0.6333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 2.6241026, 0)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("wall5:rotation")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 0.6333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, -1.5707964, 0), Vector3(-0.25220335, 1.9272213, -2.561525)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("wall6:rotation")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 0.6333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, -1.5707964, 0), Vector3(0.67069423, -1.2057484, 0.55130124)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("roof:rotation")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 0.6333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(1.7137344e-08, -0.40434045, 0.61264545)]
+}
+
+[sub_resource type="Animation" id="Animation_hfd5v"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("floor:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -0.1875, -0.3125)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("wall:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0.375, 0.8125)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("wall2:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.625, 0.375, -1.4375)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("wall3:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.625, 0.375, -1.4375)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("wall4:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0.6875, -1.4375)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("wall5:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1.0625, 0.375, -0.375)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("wall6:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-1.0625, 0.375, -0.375)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("roof:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 1.4375, -0.3125)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("floor:rotation")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("wall:rotation")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("wall2:rotation")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("wall3:rotation")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("wall4:rotation")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("wall5:rotation")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -1.5707964, 0)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("wall6:rotation")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -1.5707964, 0)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("roof:rotation")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kq5dh"]
+_data = {
+&"RESET": SubResource("Animation_hfd5v"),
+&"launch": SubResource("Animation_vjwhx")
+}
+
+[node name="hut" instance=ExtResource("1_xvwbn")]
+script = ExtResource("2_vjwhx")
+
+[node name="floor" parent="." index="0"]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1875, -0.3125)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="floor" index="0"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="floor/StaticBody3D" index="0"]
+shape = SubResource("ConcavePolygonShape3D_vjwhx")
+
+[node name="wall" parent="." index="1"]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.375, 0.8125)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="wall" index="0"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wall/StaticBody3D" index="0"]
+shape = SubResource("ConcavePolygonShape3D_hfd5v")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="wall2" index="0"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wall2/StaticBody3D" index="0"]
+shape = SubResource("ConcavePolygonShape3D_kq5dh")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="wall3" index="0"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wall3/StaticBody3D" index="0"]
+shape = SubResource("ConcavePolygonShape3D_48mh5")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="wall4" index="0"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wall4/StaticBody3D" index="0"]
+shape = SubResource("ConcavePolygonShape3D_rnwyw")
+
+[node name="wall5" parent="." index="5"]
+transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, 1.0625, 0.375, -0.375)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="wall5" index="0"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wall5/StaticBody3D" index="0"]
+shape = SubResource("ConcavePolygonShape3D_5mt3b")
+
+[node name="wall6" parent="." index="6"]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.0625, 0.375, -0.375)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="wall6" index="0"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wall6/StaticBody3D" index="0"]
+shape = SubResource("ConcavePolygonShape3D_egg1h")
+
+[node name="roof" parent="." index="7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 1.4375, -0.3125)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="roof" index="0"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="roof/StaticBody3D" index="0"]
+shape = SubResource("ConcavePolygonShape3D_w4a7v")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="8"]
+libraries = {
+&"": SubResource("AnimationLibrary_kq5dh")
+}
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

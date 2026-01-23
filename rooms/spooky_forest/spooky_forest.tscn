@@ -1,0 +1,1223 @@
+[gd_scene load_steps=49 format=3 uid="uid://f8k3cecbos4n"]
+
+[ext_resource type="Script" uid="uid://c6xoku64xlhnl" path="res://rooms/spooky_forest/spooky_forest.gd" id="1_3jctt"]
+[ext_resource type="Texture2D" uid="uid://kbxb4hcfhlum" path="res://rooms/spooky_forest/textures/tmaod_floor2.png" id="2_kk6xw"]
+[ext_resource type="PackedScene" uid="uid://dngaay3nwsfyq" path="res://world_objects/trees/tree1.tscn" id="3_4b187"]
+[ext_resource type="PackedScene" uid="uid://dl6owa6j4eigc" path="res://characters/player/player_character.tscn" id="4_75juy"]
+[ext_resource type="PackedScene" uid="uid://ip08ilwta4ia" path="res://characters/beric/beric.tscn" id="5_685mh"]
+[ext_resource type="AudioStream" uid="uid://d4dcclqfjl374" path="res://voice_lines/beric/BericBeforeMaze.wav" id="6_3deui"]
+[ext_resource type="PackedScene" uid="uid://k56gq4nr56k7" path="res://world_objects/maze_gate/maze_gate.tscn" id="7_mjta7"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_pvi6w"]
+sky_top_color = Color(0.058657646, 0.07997825, 0.10840576, 1)
+sky_horizon_color = Color(0.19792396, 0.19769886, 0.19855428, 1)
+ground_bottom_color = Color(0.124410726, 0.1021898, 0.077183925, 1)
+ground_horizon_color = Color(0.19792396, 0.19769886, 0.19855428, 1)
+energy_multiplier = 0.5
+
+[sub_resource type="Sky" id="Sky_gvlaw"]
+sky_material = SubResource("ProceduralSkyMaterial_pvi6w")
+
+[sub_resource type="Environment" id="Environment_q24fw"]
+background_mode = 2
+sky = SubResource("Sky_gvlaw")
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_5138l"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pvi6w"]
+albedo_texture = ExtResource("2_kk6xw")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_gvlaw"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_gvlaw"]
+points = PackedVector3Array(1.0158731, 0.015873017, 1.0158731, -1.0158731, -0.015873017, -1.0158731, -1.0158731, 0.015873017, -1.0158731, 1.0158731, -0.015873017, -1.0158731, -1.0158731, -0.015873017, 1.0158731, -1.0158731, 0.015873017, 1.0158731, 1.0158731, 0.015873017, -1.0158731, 1.0158731, -0.015873017, 1.0158731)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5138l"]
+albedo_color = Color(3.5616756e-06, 0.5775004, 0.030364728, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7ctq6"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_3jctt"]
+points = PackedVector3Array(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_kk6xw"]
+points = PackedVector3Array(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_4b187"]
+points = PackedVector3Array(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_75juy"]
+points = PackedVector3Array(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_685mh"]
+points = PackedVector3Array(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_3deui"]
+points = PackedVector3Array(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_mjta7"]
+points = PackedVector3Array(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_cxmrd"]
+points = PackedVector3Array(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_fiq0j"]
+points = PackedVector3Array(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_6m6yt"]
+points = PackedVector3Array(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_dkf2r"]
+points = PackedVector3Array(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_1h6ig"]
+points = PackedVector3Array(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_2lf75"]
+points = PackedVector3Array(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_gsm3s"]
+points = PackedVector3Array(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_01qq1"]
+points = PackedVector3Array(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_gwgmd"]
+points = PackedVector3Array(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_awypm"]
+points = PackedVector3Array(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_nec2g"]
+points = PackedVector3Array(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_5743m"]
+points = PackedVector3Array(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_1e2i7"]
+points = PackedVector3Array(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_l311n"]
+points = PackedVector3Array(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_q3ygy"]
+points = PackedVector3Array(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ch8d5"]
+points = PackedVector3Array(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_epd0n"]
+points = PackedVector3Array(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_s6ouk"]
+points = PackedVector3Array(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_2gpjb"]
+points = PackedVector3Array(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_pdue8"]
+points = PackedVector3Array(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_5kns6"]
+points = PackedVector3Array(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_njp8s"]
+points = PackedVector3Array(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_wdgx8"]
+points = PackedVector3Array(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_k7w6n"]
+points = PackedVector3Array(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_lnfsk"]
+points = PackedVector3Array(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5)
+
+[node name="spooky_maze" type="Node3D"]
+script = ExtResource("1_3jctt")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.78387344, -0.6044947, -0.1418766, -0.36816117, 0.26848888, 0.89015234, -0.5, 0.74999994, -0.43301272, 0, 38.77623, 0)
+light_color = Color(0.95636207, 0.8273127, 0.73571754, 1)
+light_energy = 0.75
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_q24fw")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+transform = Transform3D(47.71977, 0, 0, 0, 1.000001, 0, 0, 0, 45.501556, 17.917158, 0, 0)
+navigation_mesh = SubResource("NavigationMesh_5138l")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_pvi6w")
+mesh = SubResource("PlaneMesh_gvlaw")
+skeleton = NodePath("../..")
+metadata/_edit_lock_ = true
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/MeshInstance3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/MeshInstance3D/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_gvlaw")
+
+[node name="trees" type="Node3D" parent="NavigationRegion3D/MeshInstance3D"]
+transform = Transform3D(0.015705774, 0, -0.01387332, 0, 0.9999991, 0, 0.014549648, 0, 0.016471436, -0.37546617, 0, 0.18653686)
+
+[node name="Tree1" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.27073672, 0, -0.42035893, 0, 0.5, 0, 0.42035893, 0, 0.27073672, -1.445651, 2.2979374, -23.468613)
+
+[node name="Tree2" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.27073672, 0, -0.42035893, 0, 0.5, 0, 0.42035893, 0, 0.27073672, -2.6211786, 2.2979374, -26.050041)
+
+[node name="Tree3" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.27073672, 0, -0.42035893, 0, 0.5, 0, 0.42035893, 0, 0.27073672, -3.0061188, 2.2979374, -27.805922)
+
+[node name="Tree4" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.27073672, 0, -0.42035893, 0, 0.5, 0, 0.42035893, 0, 0.27073672, -3.5585709, 2.2979374, -29.4371)
+
+[node name="Tree5" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.27073672, 0, -0.42035893, 0, 0.5, 0, 0.42035893, 0, 0.27073672, -4.8101034, 2.2979374, -32.127384)
+
+[node name="Tree6" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.27073672, 0, -0.42035893, 0, 0.5, 0, 0.42035893, 0, 0.27073672, -5.6044054, 2.2979374, -34.48644)
+
+[node name="Tree7" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.27073672, 0, -0.42035893, 0, 0.5, 0, 0.42035893, 0, 0.27073672, -6.6245193, 2.2979374, -37.456463)
+
+[node name="Tree8" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.27073672, 0, -0.42035893, 0, 0.5, 0, 0.42035893, 0, 0.27073672, -6.6245193, 2.2979374, -37.456463)
+
+[node name="Tree15" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.49631768, 0, -0.060570896, 0, 0.5, 0, 0.060570896, 0, 0.49631768, -0.29461432, 2.2979374, -20.150402)
+
+[node name="Tree16" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.49631768, 0, -0.060570896, 0, 0.5, 0, 0.060570896, 0, 0.49631768, -0.29461432, 2.2979374, -20.150402)
+
+[node name="Tree17" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.3703085, 0, -0.33596373, 0, 0.5, 0, 0.33596373, 0, 0.3703085, 14.484925, 2.2979374, 1.7405429)
+
+[node name="Tree18" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.3703085, 0, -0.33596373, 0, 0.5, 0, 0.33596373, 0, 0.3703085, 12.68133, 2.2979374, -0.4486766)
+
+[node name="Tree19" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.3703085, 0, -0.33596373, 0, 0.5, 0, 0.33596373, 0, 0.3703085, 11.855051, 2.2979374, -2.0450969)
+
+[node name="Tree20" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.3703085, 0, -0.33596373, 0, 0.5, 0, 0.33596373, 0, 0.3703085, 10.899243, 2.2979374, -3.4777083)
+
+[node name="Tree21" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.3703085, 0, -0.33596373, 0, 0.5, 0, 0.33596373, 0, 0.3703085, 8.994059, 2.2979374, -5.7524037)
+
+[node name="Tree25" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.44464433, 0, -0.22867313, 0, 0.5, 0, 0.22867313, 0, 0.44464433, 26.69105, 2.2979374, 11.134975)
+
+[node name="Tree26" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.44464433, 0, -0.22867313, 0, 0.5, 0, 0.22867313, 0, 0.44464433, 24.382301, 2.2979374, 9.487155)
+
+[node name="Tree27" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.44464433, 0, -0.22867313, 0, 0.5, 0, 0.22867313, 0, 0.44464433, 23.170992, 2.2979374, 8.158989)
+
+[node name="Tree33" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.4886784, 0, -0.10579886, 0, 0.5, 0, 0.10579886, 0, 0.4886784, 33.971554, 2.2979374, 13.607804)
+
+[node name="Tree34" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.4886784, 0, -0.10579886, 0, 0.5, 0, 0.10579886, 0, 0.4886784, 31.314987, 2.2979374, 12.61368)
+
+[node name="Tree35" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.4886784, 0, -0.10579886, 0, 0.5, 0, 0.10579886, 0, 0.4886784, 29.801197, 2.2979374, 11.6442795)
+
+[node name="Tree28" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.3703085, 0, -0.33596373, 0, 0.5, 0, 0.33596373, 0, 0.3703085, 20.498198, 2.2979374, 6.3670754)
+
+[node name="Tree29" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.3703085, 0, -0.33596373, 0, 0.5, 0, 0.33596373, 0, 0.3703085, 18.593014, 2.2979374, 4.0923796)
+
+[node name="Tree30" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.3703085, 0, -0.33596373, 0, 0.5, 0, 0.33596373, 0, 0.3703085, 17.215208, 2.2979374, 2.0192885)
+
+[node name="Tree31" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.3703085, 0, -0.33596373, 0, 0.5, 0, 0.33596373, 0, 0.3703085, 15.461155, 2.2979374, -0.5855093)
+
+[node name="Tree32" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.3703085, 0, -0.33596373, 0, 0.5, 0, 0.33596373, 0, 0.3703085, 15.461155, 2.2979374, -0.5855093)
+
+[node name="Tree106" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.49631768, 0, -0.060570896, 0, 0.5, 0, 0.060570896, 0, 0.49631768, -0.1463213, 2.2979374, -21.052399)
+
+[node name="Tree107" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.49631768, 0, -0.060570896, 0, 0.5, 0, 0.060570896, 0, 0.49631768, -2.882815, 2.2979374, -21.79889)
+
+[node name="Tree108" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.49631768, 0, -0.060570896, 0, 0.5, 0, 0.060570896, 0, 0.49631768, -4.479069, 2.2979374, -22.625486)
+
+[node name="Tree109" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.49631768, 0, -0.060570896, 0, 0.5, 0, 0.060570896, 0, 0.49631768, -6.086531, 2.2979374, -23.24355)
+
+[node name="Tree110" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.49631768, 0, -0.060570896, 0, 0.5, 0, 0.060570896, 0, 0.49631768, -8.95532, 2.2979374, -24.00119)
+
+[node name="Tree111" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.27073672, 0, -0.42035893, 0, 0.5, 0, 0.42035893, 0, 0.27073672, -3.2710314, 2.2979374, -36.94321)
+
+[node name="Tree112" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.27073672, 0, -0.42035893, 0, 0.5, 0, 0.42035893, 0, 0.27073672, -4.2911453, 2.2979374, -39.913235)
+
+[node name="Tree113" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.27073672, 0, -0.42035893, 0, 0.5, 0, 0.42035893, 0, 0.27073672, -4.2911453, 2.2979374, -39.913235)
+
+[node name="Tree141" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.47650287, 0, 0.15147603, 0, 0.5, 0, -0.15147603, 0, 0.47650287, -8.294067, 2.2979374, -34.640965)
+
+[node name="Tree142" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.47650287, 0, 0.15147603, 0, 0.5, 0, -0.15147603, 0, 0.47650287, -10.778718, 2.2979374, -34.490757)
+
+[node name="Tree143" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.47650287, 0, 0.15147603, 0, 0.5, 0, -0.15147603, 0, 0.47650287, -13.912119, 2.2979374, -34.28225)
+
+[node name="Tree144" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.47650287, 0, 0.15147603, 0, 0.5, 0, -0.15147603, 0, 0.47650287, -10.055684, 2.2979374, -37.53528)
+
+[node name="Tree145" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.47650287, 0, 0.15147603, 0, 0.5, 0, -0.15147603, 0, 0.47650287, -12.540336, 2.2979374, -37.385075)
+
+[node name="Tree146" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.47650287, 0, 0.15147603, 0, 0.5, 0, -0.15147603, 0, 0.47650287, -15.673736, 2.2979374, -37.176563)
+
+[node name="Tree148" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.23982853, 0, 0.4387281, 0, 0.5, 0, -0.4387281, 0, 0.23982853, 2.180427, 2.2979374, -33.282974)
+
+[node name="Tree149" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.23982853, 0, 0.4387281, 0, 0.5, 0, -0.4387281, 0, 0.23982853, 0.059214115, 2.2979374, -30.96734)
+
+[node name="Tree150" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.23982853, 0, 0.4387281, 0, 0.5, 0, -0.4387281, 0, 0.23982853, 0.5996566, 2.2979374, -35.983536)
+
+[node name="Tree151" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.23982853, 0, 0.4387281, 0, 0.5, 0, -0.4387281, 0, 0.23982853, -1.0928378, 2.2979374, -34.15828)
+
+[node name="Tree152" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.23982853, 0, 0.4387281, 0, 0.5, 0, -0.4387281, 0, 0.23982853, -3.2140365, 2.2979374, -31.842644)
+
+[node name="Tree215" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.38418645, 0, 0.32000116, 0, 0.5, 0, -0.32000116, 0, 0.38418645, -4.179619, 2.2979374, 6.717577)
+
+[node name="Tree216" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.38418645, 0, 0.32000116, 0, 0.5, 0, -0.32000116, 0, 0.38418645, -6.4241395, 2.2979374, 7.7937646)
+
+[node name="Tree217" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.38418645, 0, 0.32000116, 0, 0.5, 0, -0.32000116, 0, 0.38418645, -9.247509, 2.2979374, 9.168623)
+
+[node name="Tree218" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.38418645, 0, 0.32000116, 0, 0.5, 0, -0.32000116, 0, 0.38418645, -6.9027267, 2.2979374, 4.7013807)
+
+[node name="Tree219" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.47109595, 0, 0.16753665, 0, 0.5, 0, -0.16753665, 0, 0.47109595, -5.135642, 2.2979374, 4.276274)
+
+[node name="Tree220" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.4682473, 0, -0.17534074, 0, 0.5, 0, 0.17534074, 0, 0.4682473, -3.052228, 2.2979374, -0.21478748)
+
+[node name="Tree221" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.4682473, 0, -0.17534074, 0, 0.5, 0, 0.17534074, 0, 0.4682473, -5.6446905, 2.2979374, -1.9870176)
+
+[node name="Tree229" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.47144604, 0, 0.16654956, 0, 0.5, 0, -0.16654956, 0, 0.47144604, 17.055603, 2.2979374, 23.595371)
+
+[node name="Tree230" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.38418645, 0, 0.32000116, 0, 0.5, 0, -0.32000116, 0, 0.38418645, 12.880902, 2.2979374, 25.88725)
+
+[node name="Tree231" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.38418645, 0, 0.32000116, 0, 0.5, 0, -0.32000116, 0, 0.38418645, 10.057532, 2.2979374, 27.26211)
+
+[node name="Tree232" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.38418645, 0, 0.32000116, 0, 0.5, 0, -0.32000116, 0, 0.38418645, 12.402314, 2.2979374, 22.794868)
+
+[node name="Tree233" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.47109595, 0, 0.16753665, 0, 0.5, 0, -0.16753665, 0, 0.47109595, 14.169399, 2.2979374, 22.36976)
+
+[node name="Tree234" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.38418645, 0, 0.32000116, 0, 0.5, 0, -0.32000116, 0, 0.38418645, 10.157788, 2.2979374, 23.871054)
+
+[node name="Tree235" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.38418645, 0, 0.32000116, 0, 0.5, 0, -0.32000116, 0, 0.38418645, 7.33442, 2.2979374, 25.245916)
+
+[node name="Tree222" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.38418645, 0, 0.32000116, 0, 0.5, 0, -0.32000116, 0, 0.38418645, 12.39063, 2.2979374, -1.2221794)
+
+[node name="Tree223" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.38418654, 0, 0.32000118, 0, 0.5, 0, -0.32000118, 0, 0.38418654, 1.6607065, 2.2979374, 3.0745354)
+
+[node name="Tree224" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.38418654, 0, 0.32000118, 0, 0.5, 0, -0.32000118, 0, 0.38418654, -1.162663, 2.2979374, 4.449394)
+
+[node name="Tree225" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.38418645, 0, 0.32000116, 0, 0.5, 0, -0.32000116, 0, 0.38418645, 9.667522, 2.2979374, -3.2383757)
+
+[node name="Tree226" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.47109595, 0, 0.16753665, 0, 0.5, 0, -0.16753665, 0, 0.47109595, 12.649759, 2.2979374, -3.6634822)
+
+[node name="Tree227" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.38418654, 0, 0.32000118, 0, 0.5, 0, -0.32000118, 0, 0.38418654, -1.0624065, 2.2979374, 1.0583382)
+
+[node name="Tree228" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.38418654, 0, 0.32000118, 0, 0.5, 0, -0.32000118, 0, 0.38418654, -3.1820483, 2.2979374, 2.4332008)
+
+[node name="Tree236" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.2689147, 0, 0.4215268, 0, 0.5, 0, -0.4215268, 0, 0.2689147, 28.019884, 2.2979374, 14.177032)
+
+[node name="Tree237" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.2689147, 0, 0.4215268, 0, 0.5, 0, -0.4215268, 0, 0.2689147, 26.207977, 2.2979374, 15.883799)
+
+[node name="Tree238" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.2689147, 0, 0.42152682, 0, 0.5, 0, -0.42152682, 0, 0.2689147, 20.923346, 2.2979374, 20.711315)
+
+[node name="Tree239" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.2689147, 0, 0.4215268, 0, 0.5, 0, -0.4215268, 0, 0.2689147, 24.81323, 2.2979374, 13.082626)
+
+[node name="Tree240" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.2689147, 0, 0.4215268, 0, 0.5, 0, -0.4215268, 0, 0.2689147, 23.001316, 2.2979374, 14.789393)
+
+[node name="Tree241" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.2689147, 0, 0.4215268, 0, 0.5, 0, -0.4215268, 0, 0.2689147, 20.739483, 2.2979374, 16.742832)
+
+[node name="Tree119" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.49631768, 0, -0.060570896, 0, 0.5, 0, 0.060570896, 0, 0.49631768, 2.2440295, 2.2979374, -22.400866)
+
+[node name="Tree120" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.49631768, 0, -0.060570896, 0, 0.5, 0, 0.060570896, 0, 0.49631768, -0.691905, 2.2979374, -23.515297)
+
+[node name="Tree121" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.49631768, 0, -0.060570896, 0, 0.5, 0, 0.060570896, 0, 0.49631768, -0.691905, 2.2979374, -23.515297)
+
+[node name="Tree122" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.3703085, 0, -0.33596373, 0, 0.5, 0, 0.33596373, 0, 0.3703085, 16.818298, 2.2979374, -0.71622896)
+
+[node name="Tree123" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.3703085, 0, -0.33596373, 0, 0.5, 0, 0.33596373, 0, 0.3703085, 15.014704, 2.2979374, -2.9054484)
+
+[node name="Tree124" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.3703085, 0, -0.33596373, 0, 0.5, 0, 0.33596373, 0, 0.3703085, 14.188425, 2.2979374, -4.5018687)
+
+[node name="Tree125" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.3703085, 0, -0.33596373, 0, 0.5, 0, 0.33596373, 0, 0.3703085, 13.232617, 2.2979374, -5.9344807)
+
+[node name="Tree126" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.3703085, 0, -0.33596373, 0, 0.5, 0, 0.33596373, 0, 0.3703085, 11.327433, 2.2979374, -8.209175)
+
+[node name="Tree130" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.44464433, 0, -0.22867313, 0, 0.5, 0, 0.22867313, 0, 0.44464433, 29.024424, 2.2979374, 8.678204)
+
+[node name="Tree131" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.44464433, 0, -0.22867313, 0, 0.5, 0, 0.22867313, 0, 0.44464433, 26.715675, 2.2979374, 7.030383)
+
+[node name="Tree132" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.44464433, 0, -0.22867313, 0, 0.5, 0, 0.22867313, 0, 0.44464433, 25.504366, 2.2979374, 5.702217)
+
+[node name="Tree133" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.4886784, 0, -0.10579886, 0, 0.5, 0, 0.10579886, 0, 0.4886784, 36.304928, 2.2979374, 11.151032)
+
+[node name="Tree134" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.4886784, 0, -0.10579886, 0, 0.5, 0, 0.10579886, 0, 0.4886784, 33.64836, 2.2979374, 10.156908)
+
+[node name="Tree135" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.4886784, 0, -0.10579886, 0, 0.5, 0, 0.10579886, 0, 0.4886784, 32.13457, 2.2979374, 9.187508)
+
+[node name="Tree136" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.3703085, 0, -0.33596373, 0, 0.5, 0, 0.33596373, 0, 0.3703085, 22.831572, 2.2979374, 3.9103036)
+
+[node name="Tree137" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.3703085, 0, -0.33596373, 0, 0.5, 0, 0.33596373, 0, 0.3703085, 20.926388, 2.2979374, 1.6356077)
+
+[node name="Tree138" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.3703085, 0, -0.33596373, 0, 0.5, 0, 0.33596373, 0, 0.3703085, 19.548582, 2.2979374, -0.4374833)
+
+[node name="Tree139" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.3703085, 0, -0.33596373, 0, 0.5, 0, 0.33596373, 0, 0.3703085, 17.794529, 2.2979374, -3.0422812)
+
+[node name="Tree140" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.3703085, 0, -0.33596373, 0, 0.5, 0, 0.33596373, 0, 0.3703085, 17.794529, 2.2979374, -3.0422812)
+
+[node name="Tree154" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.99263537, 0, -0.12114179, 0, 1, 0, 0.12114179, 0, 0.99263537, -9.30785, 5.1413746, -28.06987)
+
+[node name="Tree160" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.99263537, 0, -0.12114179, 0, 1, 0, 0.12114179, 0, 0.99263537, 0.028820515, 5.1413746, -28.047174)
+
+[node name="Tree161" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.99263537, 0, -0.12114179, 0, 1, 0, 0.12114179, 0, 0.99263537, -1.5786424, 5.1413746, -28.665241)
+
+[node name="Tree162" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.99263537, 0, -0.12114179, 0, 1, 0, 0.12114179, 0, 0.99263537, -4.4474273, 5.1413746, -29.422886)
+
+[node name="Tree163" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.99263537, 0, -0.12114179, 0, 1, 0, 0.12114179, 0, 0.99263537, -6.7692027, 5.1413746, -30.320335)
+
+[node name="Tree164" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.54147345, 0, -0.84071785, 0, 1, 0, 0.84071785, 0, 0.54147345, 14.662525, 5.1413746, -13.931662)
+
+[node name="Tree165" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.54147345, 0, -0.84071785, 0, 1, 0, 0.84071785, 0, 0.54147345, 14.662525, 5.1413746, -13.931662)
+
+[node name="Tree171" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.99263537, 0, -0.12114179, 0, 1, 0, 0.12114179, 0, 0.99263537, 3.8159862, 5.1413746, -28.936989)
+
+[node name="Tree172" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.740617, 0, -0.67192745, 0, 1, 0, 0.67192745, 0, 0.740617, 23.86924, 5.1413746, -0.71622896)
+
+[node name="Tree173" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.740617, 0, -0.67192745, 0, 1, 0, 0.67192745, 0, 0.740617, 22.065647, 5.1413746, -2.9054484)
+
+[node name="Tree174" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.740617, 0, -0.67192745, 0, 1, 0, 0.67192745, 0, 0.740617, 21.239368, 5.1413746, -4.5018687)
+
+[node name="Tree175" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.740617, 0, -0.67192745, 0, 1, 0, 0.67192745, 0, 0.740617, 20.28356, 5.1413746, -5.9344807)
+
+[node name="Tree176" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.740617, 0, -0.67192745, 0, 1, 0, 0.67192745, 0, 0.740617, 18.378376, 5.1413746, -8.209175)
+
+[node name="Tree177" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.740617, 0, -0.67192745, 0, 1, 0, 0.67192745, 0, 0.740617, 17.00057, 5.1413746, -10.282267)
+
+[node name="Tree178" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.30818683, 0, -0.9513259, 0, 1, 0, 0.9513259, 0, -0.30818683, 13.078829, 5.1413746, -18.855263)
+
+[node name="Tree254" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.9034926, 0, 0.4286042, 0, 1, 0, -0.4286042, 0, 0.9034926, 6.750633, 5.1413746, -26.019318)
+
+[node name="Tree253" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.13471279, 0, -0.99088484, 0, 1, 0, 0.99088484, 0, 0.13471279, 14.889812, 5.1413746, -16.805077)
+
+[node name="Tree179" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.740617, 0, -0.67192745, 0, 1, 0, 0.67192745, 0, 0.740617, 15.246517, 5.1413746, -12.887066)
+
+[node name="Tree180" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.88928866, 0, -0.4573463, 0, 1, 0, 0.4573463, 0, 0.88928866, 33.766617, 5.1413746, 7.030383)
+
+[node name="Tree181" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.88928866, 0, -0.4573463, 0, 1, 0, 0.4573463, 0, 0.88928866, 32.55531, 5.1413746, 5.702217)
+
+[node name="Tree182" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.740617, 0, -0.67192745, 0, 1, 0, 0.67192745, 0, 0.740617, 29.882515, 5.1413746, 3.9103036)
+
+[node name="Tree183" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.740617, 0, -0.67192745, 0, 1, 0, 0.67192745, 0, 0.740617, 27.97733, 5.1413746, 1.6356077)
+
+[node name="Tree184" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.740617, 0, -0.67192745, 0, 1, 0, 0.67192745, 0, 0.740617, 26.599525, 5.1413746, -0.4374833)
+
+[node name="Tree185" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.740617, 0, -0.67192745, 0, 1, 0, 0.67192745, 0, 0.740617, 24.84547, 5.1413746, -3.0422812)
+
+[node name="Tree186" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.740617, 0, -0.67192745, 0, 1, 0, 0.67192745, 0, 0.740617, 24.84547, 5.1413746, -3.0422812)
+
+[node name="Tree187" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.6450576, 0, 0.76413393, 0, 1, 0, -0.76413393, 0, -0.6450576, 1.2675152, 5.1413746, 34.70607)
+
+[node name="Tree242" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.67453444, 0, -0.7382437, 0, 1, 0, 0.7382437, 0, -0.67453444, 19.624348, 5.1413746, 23.87389)
+
+[node name="Tree243" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.9299499, 0, -0.36768636, 0, 1, 0, 0.36768636, 0, -0.9299499, 9.404783, 5.1413746, 30.24692)
+
+[node name="Tree244" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.9299499, 0, -0.36768636, 0, 1, 0, 0.36768636, 0, -0.9299499, 17.585426, 5.1413746, 27.72951)
+
+[node name="Tree245" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.9299499, 0, -0.36768636, 0, 1, 0, 0.36768636, 0, -0.9299499, 13.829962, 5.1413746, 30.24692)
+
+[node name="Tree246" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.3515803, 0, -0.93615776, 0, 1, 0, 0.93615776, 0, -0.3515803, 27.347374, 5.1413746, 18.499954)
+
+[node name="Tree247" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.3515803, 0, -0.93615776, 0, 1, 0, 0.93615776, 0, -0.3515803, 26.693016, 5.1413746, 22.973509)
+
+[node name="Tree248" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.3515803, 0, -0.93615776, 0, 1, 0, 0.93615776, 0, -0.3515803, 30.317394, 5.1413746, 15.219532)
+
+[node name="Tree249" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.3515803, 0, -0.93615776, 0, 1, 0, 0.93615776, 0, -0.3515803, 29.663036, 5.1413746, 19.693087)
+
+[node name="Tree188" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.6450576, 0, 0.76413393, 0, 1, 0, -0.76413393, 0, -0.6450576, -6.9423904, 5.1413746, 23.676239)
+
+[node name="Tree189" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.6450576, 0, 0.76413393, 0, 1, 0, -0.76413393, 0, -0.6450576, -6.9423904, 5.1413746, 23.676239)
+
+[node name="Tree190" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.6450576, 0, 0.76413393, 0, 1, 0, -0.76413393, 0, -0.6450576, -7.664755, 5.1413746, 24.236393)
+
+[node name="Tree191" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.6450576, 0, 0.76413393, 0, 1, 0, -0.76413393, 0, -0.6450576, -6.1671295, 5.1413746, 26.645285)
+
+[node name="Tree192" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.6450576, 0, 0.76413393, 0, 1, 0, -0.76413393, 0, -0.6450576, -5.559659, 5.1413746, 28.337112)
+
+[node name="Tree193" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.6450576, 0, 0.76413393, 0, 1, 0, -0.76413393, 0, -0.6450576, -4.8020973, 5.1413746, 29.883736)
+
+[node name="Tree194" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.6450576, 0, 0.76413393, 0, 1, 0, -0.76413393, 0, -0.6450576, -3.2151031, 5.1413746, 32.39081)
+
+[node name="Tree195" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.6450576, 0, 0.76413393, 0, 1, 0, -0.76413393, 0, -0.6450576, -2.1241302, 5.1413746, 34.62818)
+
+[node name="Tree196" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.6450576, 0, 0.76413393, 0, 1, 0, -0.76413393, 0, -0.6450576, -15.874657, 5.1413746, 13.206561)
+
+[node name="Tree214" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.6394927, 0, 0.76879734, 0, 1, 0, -0.76879734, 0, -0.6394927, -23.531366, 5.1413746, -3.125381)
+
+[node name="Tree250" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.34449548, 0, 0.93878794, 0, 1, 0, -0.93878794, 0, 0.34449548, -11.096102, 5.1413746, 4.2405415)
+
+[node name="Tree251" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.34449548, 0, 0.93878794, 0, 1, 0, -0.93878794, 0, 0.34449548, -9.556286, 6.4434137, -1.057951)
+
+[node name="Tree252" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.34449548, 0, 0.93878794, 0, 1, 0, -0.93878794, 0, 0.34449548, -16.492044, 6.4434137, -0.8609166)
+
+[node name="Tree257" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.875945, 0, 0.48241124, 0, 1, 0, -0.48241124, 0, 0.875945, -20.649382, 6.4434137, 5.5623627)
+
+[node name="Tree258" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.8671231, 0, -0.49809438, 0, 1, 0, 0.49809438, 0, 0.8671231, -26.935871, 6.4434137, 5.778858)
+
+[node name="Tree259" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.37178937, 0, -0.9283175, 0, 1, 0, 0.9283175, 0, 0.37178937, -30.242733, 6.4434137, 2.0352135)
+
+[node name="Tree260" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.788945, 0, -0.61446446, 0, 1, 0, 0.61446446, 0, 0.788945, -32.849697, 6.4434137, -0.9160881)
+
+[node name="Tree261" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.8671231, 0, -0.49809438, 0, 1, 0, 0.49809438, 0, 0.8671231, -29.188017, 6.4434137, 7.768238)
+
+[node name="Tree262" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.37178937, 0, -0.92831755, 0, 1, 0, 0.92831755, 0, 0.37178937, -32.49488, 6.4434137, 4.0245914)
+
+[node name="Tree263" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.7889451, 0, -0.6144644, 0, 1, 0, 0.6144644, 0, 0.7889451, -35.101845, 6.4434137, 1.0732908)
+
+[node name="Tree264" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.8671231, 0, -0.49809438, 0, 1, 0, 0.49809438, 0, 0.8671231, -20.810938, 6.4434137, 17.251802)
+
+[node name="Tree265" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.37178934, 0, -0.9283176, 0, 1, 0, 0.9283176, 0, 0.37178934, -24.117802, 6.4434137, 13.508154)
+
+[node name="Tree266" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.7889451, 0, -0.6144644, 0, 1, 0, 0.6144644, 0, 0.7889451, -26.724768, 6.4434137, 10.556856)
+
+[node name="Tree211" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.34449548, 0, 0.93878794, 0, 1, 0, -0.93878794, 0, 0.34449548, -11.655994, 5.1413746, -8.315039)
+
+[node name="Tree255" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.34449548, 0, 0.93878794, 0, 1, 0, -0.93878794, 0, 0.34449548, -13.801365, 5.1413746, -4.616873)
+
+[node name="Tree256" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.34449548, 0, 0.93878794, 0, 1, 0, -0.93878794, 0, 0.34449548, -12.218429, 5.1413746, -11.258984)
+
+[node name="Tree212" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.6450576, 0, 0.76413393, 0, 1, 0, -0.76413393, 0, -0.6450576, -20.444927, 5.1413746, 12.897554)
+
+[node name="Tree213" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.6450576, 0, 0.76413393, 0, 1, 0, -0.76413393, 0, -0.6450576, -20.444927, 5.1413746, 12.897554)
+
+[node name="Tree197" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.6450576, 0, 0.76413393, 0, 1, 0, -0.76413393, 0, -0.6450576, -14.377031, 5.1413746, 15.615453)
+
+[node name="Tree198" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.6450576, 0, 0.76413393, 0, 1, 0, -0.76413393, 0, -0.6450576, -13.769562, 5.1413746, 17.30728)
+
+[node name="Tree199" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.6450576, 0, 0.76413393, 0, 1, 0, -0.76413393, 0, -0.6450576, -13.012001, 5.1413746, 18.853903)
+
+[node name="Tree200" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.6450576, 0, 0.76413393, 0, 1, 0, -0.76413393, 0, -0.6450576, -11.425007, 5.1413746, 21.360977)
+
+[node name="Tree201" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.6450576, 0, 0.76413393, 0, 1, 0, -0.76413393, 0, -0.6450576, -10.33403, 5.1413746, 23.598347)
+
+[node name="Tree202" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.6450576, 0, 0.76413393, 0, 1, 0, -0.76413393, 0, -0.6450576, -8.940577, 5.1413746, 26.412588)
+
+[node name="Tree203" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.6450576, 0, 0.76413393, 0, 1, 0, -0.76413393, 0, -0.6450576, -8.940577, 5.1413746, 26.412588)
+
+[node name="Tree204" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.17105216, 0, 0.9852621, 0, 1, 0, -0.9852621, 0, -0.17105216, -7.625361, 5.1413746, -30.259668)
+
+[node name="Tree205" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.17105216, 0, 0.9852621, 0, 1, 0, -0.9852621, 0, -0.17105216, -7.955096, 5.1413746, -28.492584)
+
+[node name="Tree206" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.08978075, 0, 0.9959618, 0, 1, 0, -0.9959618, 0, 0.08978075, -7.7740073, 5.1413746, -25.2798)
+
+[node name="Tree207" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.08978075, 0, 0.9959618, 0, 1, 0, -0.9959618, 0, 0.08978075, -8.440809, 5.1413746, -22.38854)
+
+[node name="Tree208" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.08978075, 0, 0.9959618, 0, 1, 0, -0.9959618, 0, 0.08978075, -9.264609, 5.1413746, -20.039627)
+
+[node name="Tree209" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.08978075, 0, 0.9959618, 0, 1, 0, -0.9959618, 0, 0.08978075, -10.285912, 5.1413746, -17.070011)
+
+[node name="Tree210" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.08978075, 0, 0.9959618, 0, 1, 0, -0.9959618, 0, 0.08978075, -10.285912, 5.1413746, -17.070011)
+
+[node name="Tree36" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, 3.236209, 2.2979374, 24.742147)
+
+[node name="Tree37" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, 4.854639, 2.2979374, 27.071592)
+
+[node name="Tree38" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, 5.547537, 2.2979374, 28.730265)
+
+[node name="Tree39" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, 6.382928, 2.2979374, 30.236273)
+
+[node name="Tree40" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, 8.095616, 2.2979374, 32.659218)
+
+[node name="Tree41" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, 9.29919, 2.2979374, 34.83809)
+
+[node name="Tree42" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, 10.834249, 2.2979374, 37.577667)
+
+[node name="Tree43" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, 10.834249, 2.2979374, 37.577667)
+
+[node name="Tree44" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, -5.525099, 2.2979374, 14.145018)
+
+[node name="Tree45" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, -3.906663, 2.2979374, 16.47446)
+
+[node name="Tree46" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, -3.2137685, 2.2979374, 18.133131)
+
+[node name="Tree47" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, -2.378377, 2.2979374, 19.639143)
+
+[node name="Tree48" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, -0.66568947, 2.2979374, 22.062088)
+
+[node name="Tree49" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, 0.53788376, 2.2979374, 24.240953)
+
+[node name="Tree50" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, 2.0729418, 2.2979374, 26.98053)
+
+[node name="Tree51" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, 2.0729418, 2.2979374, 26.98053)
+
+[node name="Tree52" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.019455492, 0, 0.49962136, 0, 0.5, 0, -0.49962136, 0, 0.019455492, -4.3190594, 2.2979374, -8.471194)
+
+[node name="Tree53" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.019455492, 0, 0.49962136, 0, 0.5, 0, -0.49962136, 0, 0.019455492, -4.8374515, 2.2979374, -5.682483)
+
+[node name="Tree54" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.019455492, 0, 0.49962136, 0, 0.5, 0, -0.49962136, 0, 0.019455492, -5.529661, 2.2979374, -4.023526)
+
+[node name="Tree55" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.42444435, 0, 0.2642858, 0, 0.5, 0, -0.2642858, 0, -0.42444435, -12.486303, 2.2979374, 7.2826138)
+
+[node name="Tree56" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.42444435, 0, 0.2642858, 0, 0.5, 0, -0.2642858, 0, -0.42444435, -10.204868, 2.2979374, 9.179721)
+
+[node name="Tree57" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.42444435, 0, 0.2642858, 0, 0.5, 0, -0.2642858, 0, -0.42444435, -8.478373, 2.2979374, 10.97284)
+
+[node name="Tree58" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.42444435, 0, 0.2642858, 0, 0.5, 0, -0.2642858, 0, -0.42444435, -6.2865677, 2.2979374, 13.221766)
+
+[node name="Tree59" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.42444435, 0, 0.2642858, 0, 0.5, 0, -0.2642858, 0, -0.42444435, -6.2865677, 2.2979374, 13.221766)
+
+[node name="Tree60" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.22346598, 0, 0.44728398, 0, 0.5, 0, -0.44728398, 0, -0.22346598, 1.3155379, 2.2979374, -22.324125)
+
+[node name="Tree63" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.33161706, 0, 0.3742059, 0, 0.5, 0, -0.3742059, 0, -0.33161706, -3.094998, 2.2979374, -28.622358)
+
+[node name="Tree64" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.33161706, 0, 0.3742059, 0, 0.5, 0, -0.3742059, 0, -0.33161706, -1.5399251, 2.2979374, -26.250153)
+
+[node name="Tree65" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.33161706, 0, 0.3742059, 0, 0.5, 0, -0.3742059, 0, -0.33161706, -0.89197683, 2.2979374, -24.573414)
+
+[node name="Tree67" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.07680337, 0, 0.49406612, 0, 0.5, 0, -0.49406612, 0, 0.07680337, -0.87364244, 2.2979374, -16.39749)
+
+[node name="Tree68" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.07680337, 0, 0.49406612, 0, 0.5, 0, -0.49406612, 0, 0.07680337, -1.8467023, 2.2979374, -14.106374)
+
+[node name="Tree69" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.019455492, 0, 0.49962136, 0, 0.5, 0, -0.49962136, 0, 0.019455492, -6.728611, 2.2979374, -7.7244606)
+
+[node name="Tree70" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.07680337, 0, 0.49406612, 0, 0.5, 0, -0.49406612, 0, 0.07680337, -3.0567522, 2.2979374, -11.208532)
+
+[node name="Tree71" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, -1.4467707, 2.2979374, 26.035566)
+
+[node name="Tree72" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, 0.17165947, 2.2979374, 28.365011)
+
+[node name="Tree73" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, 0.86455727, 2.2979374, 30.023684)
+
+[node name="Tree74" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, 1.6999483, 2.2979374, 31.529692)
+
+[node name="Tree75" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, 3.4126368, 2.2979374, 33.952637)
+
+[node name="Tree76" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, 4.61621, 2.2979374, 36.131508)
+
+[node name="Tree77" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, 6.151269, 2.2979374, 38.871086)
+
+[node name="Tree78" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, 6.151269, 2.2979374, 38.871086)
+
+[node name="Tree79" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, -10.208078, 2.2979374, 15.4384365)
+
+[node name="Tree80" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, -8.589643, 2.2979374, 17.76788)
+
+[node name="Tree81" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, -7.896748, 2.2979374, 19.42655)
+
+[node name="Tree82" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, -7.0613565, 2.2979374, 20.932562)
+
+[node name="Tree83" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, -5.348669, 2.2979374, 23.355507)
+
+[node name="Tree84" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, -4.145096, 2.2979374, 25.534372)
+
+[node name="Tree85" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, -2.6100378, 2.2979374, 28.273949)
+
+[node name="Tree86" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, -2.6100378, 2.2979374, 28.273949)
+
+[node name="Tree87" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.019455492, 0, 0.49962136, 0, 0.5, 0, -0.49962136, 0, 0.019455492, -7.761531, 2.2979374, -11.899406)
+
+[node name="Tree88" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.019455492, 0, 0.49962136, 0, 0.5, 0, -0.49962136, 0, 0.019455492, -8.279921, 2.2979374, -9.110697)
+
+[node name="Tree89" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.019455492, 0, 0.49962136, 0, 0.5, 0, -0.49962136, 0, 0.019455492, -8.972134, 2.2979374, -7.4517374)
+
+[node name="Tree90" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.019455492, 0, 0.49962136, 0, 0.5, 0, -0.49962136, 0, 0.019455492, -9.455601, 2.2979374, -5.7988)
+
+[node name="Tree91" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.42444435, 0, 0.2642858, 0, 0.5, 0, -0.2642858, 0, -0.42444435, -14.887848, 2.2979374, 10.47314)
+
+[node name="Tree92" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.42444435, 0, 0.2642858, 0, 0.5, 0, -0.2642858, 0, -0.42444435, -13.161352, 2.2979374, 12.266259)
+
+[node name="Tree93" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.42444435, 0, 0.2642858, 0, 0.5, 0, -0.2642858, 0, -0.42444435, -10.969547, 2.2979374, 14.515185)
+
+[node name="Tree94" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.42444435, 0, 0.2642858, 0, 0.5, 0, -0.2642858, 0, -0.42444435, -10.969547, 2.2979374, 14.515185)
+
+[node name="Tree95" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.22346598, 0, 0.44728398, 0, 0.5, 0, -0.44728398, 0, -0.22346598, -3.5214038, 2.2979374, -21.868866)
+
+[node name="Tree96" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.20106171, 0, 0.45779276, 0, 0.5, 0, -0.45779276, 0, 0.20106171, -2.1458478, 2.2979374, -26.637411)
+
+[node name="Tree97" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.20106171, 0, 0.45779276, 0, 0.5, 0, -0.45779276, 0, 0.20106171, -3.3974805, 2.2979374, -25.347172)
+
+[node name="Tree98" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.33161706, 0, 0.3742059, 0, 0.5, 0, -0.3742059, 0, -0.33161706, -7.9319415, 2.2979374, -28.167097)
+
+[node name="Tree99" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.33161706, 0, 0.3742059, 0, 0.5, 0, -0.3742059, 0, -0.33161706, -6.3768725, 2.2979374, -25.794893)
+
+[node name="Tree100" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(-0.33161706, 0, 0.3742059, 0, 0.5, 0, -0.3742059, 0, -0.33161706, -5.7289147, 2.2979374, -24.11815)
+
+[node name="Tree101" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.07680337, 0, 0.49406612, 0, 0.5, 0, -0.49406612, 0, 0.07680337, -3.4648638, 2.2979374, -22.668112)
+
+[node name="Tree102" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.07680337, 0, 0.49406612, 0, 0.5, 0, -0.49406612, 0, 0.07680337, -4.316114, 2.2979374, -19.825699)
+
+[node name="Tree103" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.07680337, 0, 0.49406612, 0, 0.5, 0, -0.49406612, 0, 0.07680337, -5.2891755, 2.2979374, -17.53458)
+
+[node name="Tree104" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.019455492, 0, 0.49962136, 0, 0.5, 0, -0.49962136, 0, 0.019455492, -10.171082, 2.2979374, -11.152675)
+
+[node name="Tree105" parent="NavigationRegion3D/MeshInstance3D/trees" instance=ExtResource("3_4b187")]
+transform = Transform3D(0.07680337, 0, 0.49406612, 0, 0.5, 0, -0.49406612, 0, 0.07680337, -6.4992228, 2.2979374, -14.636742)
+
+[node name="maze" type="Node3D" parent="NavigationRegion3D/MeshInstance3D"]
+transform = Transform3D(0.020955676, 0, 0, 0, 1.9485844, 0, 0, 0, 0.021977272, -0.37546617, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/MeshInstance3D/maze"]
+transform = Transform3D(1, 0, 0, 0, 3.0276651, 0, 0, 0, 15.551732, 27.686396, 0.8495655, 13.071306)
+material_override = SubResource("StandardMaterial3D_5138l")
+mesh = SubResource("BoxMesh_7ctq6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_3jctt")
+
+[node name="MeshInstance3D24" type="MeshInstance3D" parent="NavigationRegion3D/MeshInstance3D/maze"]
+transform = Transform3D(1, 0, 0, 0, 3.0276642, 0, 0, 0, 2.7664552, 37.971138, 0.8495655, 6.9445057)
+material_override = SubResource("StandardMaterial3D_5138l")
+mesh = SubResource("BoxMesh_7ctq6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D24"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D24/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_kk6xw")
+
+[node name="MeshInstance3D27" type="MeshInstance3D" parent="NavigationRegion3D/MeshInstance3D/maze"]
+transform = Transform3D(1, 0, 0, 0, 3.0276635, 0, 0, 0, 2.7664545, 40.24241, 0.8495655, 13.828447)
+material_override = SubResource("StandardMaterial3D_5138l")
+mesh = SubResource("BoxMesh_7ctq6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D27"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D27/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_4b187")
+
+[node name="MeshInstance3D28" type="MeshInstance3D" parent="NavigationRegion3D/MeshInstance3D/maze"]
+transform = Transform3D(1, 0, 0, 0, 3.0276635, 0, 0, 0, 5.8940244, 40.24241, 0.8495655, 14.085873)
+material_override = SubResource("StandardMaterial3D_5138l")
+mesh = SubResource("BoxMesh_7ctq6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D28"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D28/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_75juy")
+
+[node name="MeshInstance3D32" type="MeshInstance3D" parent="NavigationRegion3D/MeshInstance3D/maze"]
+transform = Transform3D(1, 0, 0, 0, 3.0276635, 0, 0, 0, 5.894023, 32.235756, 0.8495655, 17.413614)
+material_override = SubResource("StandardMaterial3D_5138l")
+mesh = SubResource("BoxMesh_7ctq6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D32"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D32/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_685mh")
+
+[node name="MeshInstance3D29" type="MeshInstance3D" parent="NavigationRegion3D/MeshInstance3D/maze"]
+transform = Transform3D(1, 0, 0, 0, 3.0276635, 0, 0, 0, 5.8940225, 38.03072, 0.8495655, 22.88282)
+material_override = SubResource("StandardMaterial3D_5138l")
+mesh = SubResource("BoxMesh_7ctq6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D29"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D29/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_3deui")
+
+[node name="MeshInstance3D22" type="MeshInstance3D" parent="NavigationRegion3D/MeshInstance3D/maze"]
+transform = Transform3D(1, 0, 0, 0, 3.0276647, 0, 0, 0, 33.70732, 27.686396, 0.8495655, 35.78187)
+material_override = SubResource("StandardMaterial3D_5138l")
+mesh = SubResource("BoxMesh_7ctq6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D22"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D22/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_mjta7")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="NavigationRegion3D/MeshInstance3D/maze"]
+transform = Transform3D(1, 0, 0, 0, 3.0276651, 0, 0, 0, 15.551732, 27.686396, 0.8495655, -17.184889)
+material_override = SubResource("StandardMaterial3D_5138l")
+mesh = SubResource("BoxMesh_7ctq6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D2"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D2/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_cxmrd")
+
+[node name="MeshInstance3D20" type="MeshInstance3D" parent="NavigationRegion3D/MeshInstance3D/maze"]
+transform = Transform3D(1, 0, 0, 0, 3.0276651, 0, 0, 0, 92.746544, -29.967371, 0.8495655, 1.2057934)
+material_override = SubResource("StandardMaterial3D_5138l")
+mesh = SubResource("BoxMesh_7ctq6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D20"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D20/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_fiq0j")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="NavigationRegion3D/MeshInstance3D/maze"]
+transform = Transform3D(1, 0, 0, 0, 3.0276651, 0, 0, 0, 15.551732, 27.686396, 0.8495655, -32.515343)
+material_override = SubResource("StandardMaterial3D_5138l")
+mesh = SubResource("BoxMesh_7ctq6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D3"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D3/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_6m6yt")
+
+[node name="MeshInstance3D12" type="MeshInstance3D" parent="NavigationRegion3D/MeshInstance3D/maze"]
+transform = Transform3D(1, 0, 0, 0, 3.0276651, 0, 0, 0, 14.086221, 43.10899, 0.8495655, -34.02893)
+material_override = SubResource("StandardMaterial3D_5138l")
+mesh = SubResource("BoxMesh_7ctq6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D12"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D12/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_dkf2r")
+
+[node name="MeshInstance3D21" type="MeshInstance3D" parent="NavigationRegion3D/MeshInstance3D/maze"]
+transform = Transform3D(1, 0, 0, 0, 3.0276651, 0, 0, 0, 14.086221, 9.973174, 0.8495655, -25.231014)
+material_override = SubResource("StandardMaterial3D_5138l")
+mesh = SubResource("BoxMesh_7ctq6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D21"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D21/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_1h6ig")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="NavigationRegion3D/MeshInstance3D/maze"]
+transform = Transform3D(-4.3711385e-08, 0, -11.309948, 0, 3.0276647, 0, 0.9999999, 0, -4.943735e-07, 32.800556, 0.8495655, 5.697957)
+material_override = SubResource("StandardMaterial3D_5138l")
+mesh = SubResource("BoxMesh_7ctq6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D4"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D4/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_2lf75")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="NavigationRegion3D/MeshInstance3D/maze"]
+transform = Transform3D(-4.3711385e-08, 0, -11.309948, 0, 3.0276647, 0, 0.9999999, 0, -4.943735e-07, 32.800556, 0.8495655, -10.015935)
+material_override = SubResource("StandardMaterial3D_5138l")
+mesh = SubResource("BoxMesh_7ctq6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D5"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D5/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_gsm3s")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="NavigationRegion3D/MeshInstance3D/maze"]
+transform = Transform3D(-4.3711385e-08, 0, -11.309948, 0, 3.0276647, 0, 0.9999999, 0, -4.943735e-07, 59.59924, 0.8495655, 8.098699)
+material_override = SubResource("StandardMaterial3D_5138l")
+mesh = SubResource("BoxMesh_7ctq6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D7"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D7/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_01qq1")
+
+[node name="MeshInstance3D30" type="MeshInstance3D" parent="NavigationRegion3D/MeshInstance3D/maze"]
+transform = Transform3D(-4.3711385e-08, 0, -11.309948, 0, 3.0276635, 0, 0.9999996, 0, -4.9437324e-07, 32.872433, 0.8495655, 25.433037)
+material_override = SubResource("StandardMaterial3D_5138l")
+mesh = SubResource("BoxMesh_7ctq6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D30"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D30/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_gwgmd")
+
+[node name="MeshInstance3D26" type="MeshInstance3D" parent="NavigationRegion3D/MeshInstance3D/maze"]
+transform = Transform3D(-4.3711385e-08, 0, -23.757475, 0, 3.0276635, 0, 0.9999992, 0, -1.0384709e-06, 49.518753, 0.8495655, 20.38686)
+material_override = SubResource("StandardMaterial3D_5138l")
+mesh = SubResource("BoxMesh_7ctq6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D26"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D26/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_awypm")
+
+[node name="MeshInstance3D33" type="MeshInstance3D" parent="NavigationRegion3D/MeshInstance3D/maze"]
+transform = Transform3D(-4.371138e-08, 0, -4.7597136, 0, 3.0276635, 0, 0.9999989, 0, -2.0805336e-07, 30.259674, 0.8495655, 20.386852)
+material_override = SubResource("StandardMaterial3D_5138l")
+mesh = SubResource("BoxMesh_7ctq6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D33"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D33/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_nec2g")
+
+[node name="MeshInstance3D31" type="MeshInstance3D" parent="NavigationRegion3D/MeshInstance3D/maze"]
+transform = Transform3D(-4.3711385e-08, 0, -23.757475, 0, 3.0276635, 0, 0.99999905, 0, -1.0384706e-06, 42.827145, 0.8495655, 14.157946)
+material_override = SubResource("StandardMaterial3D_5138l")
+mesh = SubResource("BoxMesh_7ctq6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D31"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D31/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_5743m")
+
+[node name="MeshInstance3D23" type="MeshInstance3D" parent="NavigationRegion3D/MeshInstance3D/maze"]
+transform = Transform3D(-4.3711385e-08, 0, -11.309948, 0, 3.0276642, 0, 0.99999976, 0, -4.943734e-07, 42.99656, 0.8495655, 8.098697)
+material_override = SubResource("StandardMaterial3D_5138l")
+mesh = SubResource("BoxMesh_7ctq6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D23"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D23/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_1e2i7")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="NavigationRegion3D/MeshInstance3D/maze"]
+transform = Transform3D(-4.3711385e-08, 0, -11.309948, 0, 3.0276647, 0, 0.9999999, 0, -4.943735e-07, 59.59924, 0.8495655, -14.19726)
+material_override = SubResource("StandardMaterial3D_5138l")
+mesh = SubResource("BoxMesh_7ctq6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D8"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D8/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_l311n")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="NavigationRegion3D/MeshInstance3D/maze"]
+transform = Transform3D(-4.371139e-08, 0, -29.12662, 0, 3.0276647, 0, 1, 0, -1.2731649e-06, 42.319897, 0.8495655, -18.010426)
+material_override = SubResource("StandardMaterial3D_5138l")
+mesh = SubResource("BoxMesh_7ctq6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D9"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D9/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_q3ygy")
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="NavigationRegion3D/MeshInstance3D/maze"]
+transform = Transform3D(-4.3711385e-08, 0, -22.489365, 0, 3.0276647, 0, 0.9999999, 0, -9.830413e-07, 42.319897, 0.8495655, -22.68279)
+material_override = SubResource("StandardMaterial3D_5138l")
+mesh = SubResource("BoxMesh_7ctq6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D10"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D10/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_ch8d5")
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="NavigationRegion3D/MeshInstance3D/maze"]
+transform = Transform3D(-4.3711385e-08, 0, -29.38255, 0, 3.0276647, 0, 0.9999999, 0, -1.284352e-06, 45.897873, 0.8495655, -29.703466)
+material_override = SubResource("StandardMaterial3D_5138l")
+mesh = SubResource("BoxMesh_7ctq6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D11"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D11/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_epd0n")
+
+[node name="MeshInstance3D15" type="MeshInstance3D" parent="NavigationRegion3D/MeshInstance3D/maze"]
+transform = Transform3D(-4.3711385e-08, 0, -29.38255, 0, 3.0276647, 0, 0.9999999, 0, -1.284352e-06, 45.897873, 0.8495655, -29.703466)
+material_override = SubResource("StandardMaterial3D_5138l")
+mesh = SubResource("BoxMesh_7ctq6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D15"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D15/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_s6ouk")
+
+[node name="MeshInstance3D13" type="MeshInstance3D" parent="NavigationRegion3D/MeshInstance3D/maze"]
+transform = Transform3D(-4.371139e-08, 0, -61.80576, 0, 3.0276647, 0, 1, 0, -2.7016154e-06, 12.237871, 0.8495655, -40.340412)
+material_override = SubResource("StandardMaterial3D_5138l")
+mesh = SubResource("BoxMesh_7ctq6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D13"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D13/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_2gpjb")
+
+[node name="MeshInstance3D14" type="MeshInstance3D" parent="NavigationRegion3D/MeshInstance3D/maze"]
+transform = Transform3D(-4.371139e-08, 0, -61.80576, 0, 3.0276647, 0, 1, 0, -2.7016154e-06, 34.5385, 0.8495655, -44.540665)
+material_override = SubResource("StandardMaterial3D_5138l")
+mesh = SubResource("BoxMesh_7ctq6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D14"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D14/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_pdue8")
+
+[node name="MeshInstance3D16" type="MeshInstance3D" parent="NavigationRegion3D/MeshInstance3D/maze"]
+transform = Transform3D(-4.371139e-08, 0, -61.80576, 0, 3.0276647, 0, 1, 0, -2.7016154e-06, 0.7936897, 0.8495655, -44.540665)
+material_override = SubResource("StandardMaterial3D_5138l")
+mesh = SubResource("BoxMesh_7ctq6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D16"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D16/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_5kns6")
+
+[node name="MeshInstance3D17" type="MeshInstance3D" parent="NavigationRegion3D/MeshInstance3D/maze"]
+transform = Transform3D(-4.371139e-08, 0, -46.91671, 0, 3.0276647, 0, 1, 0, -2.0507944e-06, -6.745864, 0.8495655, -36.047752)
+material_override = SubResource("StandardMaterial3D_5138l")
+mesh = SubResource("BoxMesh_7ctq6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D17"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D17/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_njp8s")
+
+[node name="MeshInstance3D19" type="MeshInstance3D" parent="NavigationRegion3D/MeshInstance3D/maze"]
+transform = Transform3D(-4.371139e-08, 0, -33.98379, 0, 3.0276647, 0, 1, 0, -1.4854786e-06, -13.688695, 0.8495655, -19.640553)
+material_override = SubResource("StandardMaterial3D_5138l")
+mesh = SubResource("BoxMesh_7ctq6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D19"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D19/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_wdgx8")
+
+[node name="MeshInstance3D18" type="MeshInstance3D" parent="NavigationRegion3D/MeshInstance3D/maze"]
+transform = Transform3D(-4.371139e-08, 0, -46.91671, 0, 3.0276647, 0, 1, 0, -2.0507944e-06, 3.909318, 0.8495655, -31.9858)
+material_override = SubResource("StandardMaterial3D_5138l")
+mesh = SubResource("BoxMesh_7ctq6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D18"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D18/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_k7w6n")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="NavigationRegion3D/MeshInstance3D/maze"]
+transform = Transform3D(-1.0000002, 0, 9.09121e-06, 0, 3.0276647, 0, -8.7422805e-08, 0, -103.99133, 65.610794, 0.8495655, -1.3374052)
+material_override = SubResource("StandardMaterial3D_5138l")
+mesh = SubResource("BoxMesh_7ctq6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D6"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/MeshInstance3D/maze/MeshInstance3D6/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_lnfsk")
+
+[node name="Label3D" type="Label3D" parent="NavigationRegion3D/MeshInstance3D/maze"]
+transform = Transform3D(0.037533164, 0, 0.99929535, 0, 1, 0, -0.99929535, 0, 0.037533164, -15.286785, 3.0067337, -9.500256)
+sorting_offset = 1.0
+text = "Once upon a time, on the edge of a cliff, there lived a man named Eric.
+Eric was an old, fat, ugly, smelly, meanie beanie, poopy head, and he was hungry.
+So like he decided to go shopping but bc he lived on the edge of a cliff he like slipped and stuff.
+He caught himself but dangled there on the edge, unable to lift his 2003929kg body back up.
+He started to cry bc he was scared like a little scaredy cat lol, and the tears got blown by the wind.
+The tears landed on his hands and he started losing his grip, moments from plummeting.
+At that moment, a tiny fairy flew over to him and called him a dissapointment.
+This made Eric cry even more bc he remembered when his dear mother said that same thing when he was born.
+This emotional truck caused his tears to multiply tenfold and the salt in the tears caused the cliff to disintegrate.
+Then he fell and fell and fell and fell and fell and fell and fell and fell and fell and fell and fell...
+92837723km to his death (it's a tall cliff, it's for important lore reasons trust).
+However right before he died (bc it somehow wasn't instant) some weird pink furry thing ran over to him.
+The weird creature stood over Eric's dying body and began throwing it back, this was the last thing Eric ever saw.
+The End."
+
+[node name="PlayerCharacter" parent="." instance=ExtResource("4_75juy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.015873, 36.761772)
+
+[node name="Beric" parent="." instance=ExtResource("5_685mh")]
+transform = Transform3D(0.015878303, 0, -0.39968473, 0, 0.39846155, 0, 0.39968473, 0, 0.015878303, 23.27019, 0.7591945, -2.0610564)
+voiceline = ExtResource("6_3deui")
+
+[node name="maze_gate" parent="." instance=ExtResource("7_mjta7")]
+transform = Transform3D(-2.1855695e-07, 0, 5, 0, 5, 0, -5, 0, -2.1855695e-07, 29.629292, 0, -2.1421337)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.921265, 2.912084, -2.192284)
+
+[connection signal="explode" from="Beric" to="maze_gate" method="_on_beric_explode"]

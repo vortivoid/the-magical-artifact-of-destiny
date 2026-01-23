@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://71yi01d1ojmy"]
+
+[ext_resource type="Script" uid="uid://jn3ob7bc1oy2" path="res://common/cameras/controllable_fps_camera/controllable_fps_camera.gd" id="1_w7lhx"]
+
+[node name="ControllableFPSCamera" type="Camera3D"]
+script = ExtResource("1_w7lhx")

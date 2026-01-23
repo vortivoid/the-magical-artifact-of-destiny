@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3 uid="uid://dl6owa6j4eigc"]
+
+[ext_resource type="Script" uid="uid://cy8atdsgnjme3" path="res://characters/player/PlayerCharacter.cs" id="1_mjudt"]
+[ext_resource type="PackedScene" uid="uid://71yi01d1ojmy" path="res://common/cameras/controllable_fps_camera/controllable_fps_camera.tscn" id="4_ar13e"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_bu0v1"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_iwpo4"]
+
+[node name="PlayerCharacter" type="CharacterBody3D"]
+script = ExtResource("1_mjudt")
+
+[node name="ControllableFPSCamera" parent="." instance=ExtResource("4_ar13e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6333587, -0.31755018)
+current = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_bu0v1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_iwpo4")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]

@@ -1,0 +1,109 @@
+[gd_scene load_steps=8 format=3 uid="uid://dn8miwt1oupcl"]
+
+[ext_resource type="Texture2D" uid="uid://cnn3tn6e2njcc" path="res://characters/eric/texture/tmaod-eric.png" id="1_mfr7t"]
+[ext_resource type="Script" uid="uid://dd5ru0rb6fqoh" path="res://characters/eric/eric.gd" id="2_cpiqv"]
+[ext_resource type="AudioStream" uid="uid://dd4o0g8xsjfld" path="res://voice_lines/eric/EricIntroAndStory.wav" id="3_xuy3g"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mfr7t"]
+size = Vector3(10.0269165, 4.6882324, 10.807983)
+
+[sub_resource type="Animation" id="Animation_vno2w"]
+resource_name = "talking_animation"
+loop_mode = 1
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(0.4, -0.25, 0, 0.25, 0, 0.4, -0.033333335, 0, 0, 0, 0.4, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.5, 1)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(0.39846155, -0.25, 0, 0.25, 0, 0.5, -0.033333335, -0.016923076, 0, 0, 0.39846155, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.5, 1)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:scale:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(0.4, -0.25, 0, 0.25, 0, 0.4, -0.033333335, 0, 0, 0, 0.4, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.46666667, 1)
+}
+
+[sub_resource type="Animation" id="Animation_e2fsa"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0.4, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0.39846155, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:scale:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0.4, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fmlxb"]
+_data = {
+&"RESET": SubResource("Animation_e2fsa"),
+&"talking_animation": SubResource("Animation_vno2w")
+}
+
+[node name="Eric" type="Sprite3D"]
+transform = Transform3D(0.4, 0, 0, 0, 0.39846155, 0, 0, 0, 0.4, 0, 0, 0)
+texture = ExtResource("1_mfr7t")
+script = ExtResource("2_cpiqv")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("3_xuy3g")
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.30435175, 0.47863778, 0.63348407)
+shape = SubResource("BoxShape3D_mfr7t")
+
+[node name="talkingAnim" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_fmlxb")
+}
+
+[connection signal="finished" from="AudioStreamPlayer3D" to="." method="_on_audio_stream_player_3d_finished"]
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

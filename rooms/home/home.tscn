@@ -1,0 +1,832 @@
+[gd_scene load_steps=16 format=3 uid="uid://ce8d8kfyggqj4"]
+
+[ext_resource type="Texture2D" uid="uid://cyckaexsf34v0" path="res://rooms/home/textures/tmaod-floor1.png" id="1_ir18w"]
+[ext_resource type="Script" uid="uid://3yttivqwkrww" path="res://rooms/home/home.gd" id="1_jaqrr"]
+[ext_resource type="PackedScene" uid="uid://dngaay3nwsfyq" path="res://world_objects/trees/tree1.tscn" id="2_bprwr"]
+[ext_resource type="PackedScene" uid="uid://dn8miwt1oupcl" path="res://characters/eric/eric.tscn" id="5_lq0wt"]
+[ext_resource type="PackedScene" uid="uid://dl6owa6j4eigc" path="res://characters/player/player_character.tscn" id="6_58iof"]
+[ext_resource type="PackedScene" uid="uid://50gn072w763t" path="res://rooms/home/models/home/home.tscn" id="7_jaqrr"]
+[ext_resource type="PackedScene" uid="uid://dng6kycondjiw" path="res://rooms/home/models/hut/hut.tscn" id="7_rx06t"]
+[ext_resource type="PackedScene" uid="uid://bjcg3jwlfcpjh" path="res://world_objects/level_switch_zone/level_switch_zone.tscn" id="8_rx06t"]
+[ext_resource type="PackedScene" uid="uid://f8k3cecbos4n" path="res://rooms/spooky_forest/spooky_forest.tscn" id="9_h02uc"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bltqi"]
+sky_top_color = Color(0.06986705, 0.09311872, 0.124089025, 1)
+sky_horizon_color = Color(0.21148652, 0.21174419, 0.21323529, 1)
+ground_bottom_color = Color(0.124410726, 0.1021898, 0.077183925, 1)
+ground_horizon_color = Color(0.21148652, 0.21174419, 0.21323529, 1)
+energy_multiplier = 0.5
+
+[sub_resource type="Sky" id="Sky_lq0wt"]
+sky_material = SubResource("ProceduralSkyMaterial_bltqi")
+
+[sub_resource type="Environment" id="Environment_58iof"]
+background_mode = 2
+sky = SubResource("Sky_lq0wt")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bprwr"]
+albedo_texture = ExtResource("1_ir18w")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_3iomq"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_58iof"]
+points = PackedVector3Array(1.0158731, 0.015873017, 1.0158731, -1.0158731, -0.015873017, -1.0158731, -1.0158731, 0.015873017, -1.0158731, 1.0158731, -0.015873017, -1.0158731, -1.0158731, -0.015873017, 1.0158731, -1.0158731, 0.015873017, 1.0158731, 1.0158731, 0.015873017, -1.0158731, 1.0158731, -0.015873017, 1.0158731)
+
+[node name="home" type="Node3D"]
+script = ExtResource("1_jaqrr")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.48480958, -0.8386027, 0.24840543, 0, 0.28401536, 0.95881975, -0.8746198, 0.464845, -0.13769335, 0, 35.27859, 0)
+light_color = Color(0.85463405, 0.8546339, 0.8546339, 1)
+light_energy = 0.75
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_58iof")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(35.547985, 0, 0, 0, 1.0000006, 0, 0, 0, 38.86033, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_bprwr")
+mesh = SubResource("PlaneMesh_3iomq")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_58iof")
+
+[node name="trees" type="Node3D" parent="."]
+
+[node name="Tree1" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.27073672, 0, -0.42035893, 0, 0.5, 0, 0.42035893, 0, 0.27073672, -1.445651, 2.2979374, -23.468613)
+
+[node name="Tree2" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.27073672, 0, -0.42035893, 0, 0.5, 0, 0.42035893, 0, 0.27073672, -2.6211786, 2.2979374, -26.050041)
+
+[node name="Tree3" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.27073672, 0, -0.42035893, 0, 0.5, 0, 0.42035893, 0, 0.27073672, -3.0061188, 2.2979374, -27.805922)
+
+[node name="Tree4" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.27073672, 0, -0.42035893, 0, 0.5, 0, 0.42035893, 0, 0.27073672, -3.5585709, 2.2979374, -29.4371)
+
+[node name="Tree5" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.27073672, 0, -0.42035893, 0, 0.5, 0, 0.42035893, 0, 0.27073672, -4.8101034, 2.2979374, -32.127384)
+
+[node name="Tree6" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.27073672, 0, -0.42035893, 0, 0.5, 0, 0.42035893, 0, 0.27073672, -5.6044054, 2.2979374, -34.48644)
+
+[node name="Tree7" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.27073672, 0, -0.42035893, 0, 0.5, 0, 0.42035893, 0, 0.27073672, -6.6245193, 2.2979374, -37.456463)
+
+[node name="Tree8" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.27073672, 0, -0.42035893, 0, 0.5, 0, 0.42035893, 0, 0.27073672, -6.6245193, 2.2979374, -37.456463)
+
+[node name="Tree9" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.27073672, 0, -0.42035893, 0, 0.5, 0, 0.42035893, 0, 0.27073672, 5.2782087, 2.2979374, -11.47489)
+
+[node name="Tree10" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.27073672, 0, -0.42035893, 0, 0.5, 0, 0.42035893, 0, 0.27073672, 4.102681, 2.2979374, -14.056318)
+
+[node name="Tree11" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.27073672, 0, -0.42035893, 0, 0.5, 0, 0.42035893, 0, 0.27073672, 3.7177413, 2.2979374, -15.812199)
+
+[node name="Tree12" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.27073672, 0, -0.42035893, 0, 0.5, 0, 0.42035893, 0, 0.27073672, 3.1652892, 2.2979374, -17.443377)
+
+[node name="Tree13" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.27073672, 0, -0.42035893, 0, 0.5, 0, 0.42035893, 0, 0.27073672, 1.9137566, 2.2979374, -20.133661)
+
+[node name="Tree14" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.27073672, 0, -0.42035893, 0, 0.5, 0, 0.42035893, 0, 0.27073672, 1.1194546, 2.2979374, -22.492716)
+
+[node name="Tree15" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.27073672, 0, -0.42035893, 0, 0.5, 0, 0.42035893, 0, 0.27073672, 0.09934068, 2.2979374, -25.46274)
+
+[node name="Tree16" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.27073672, 0, -0.42035893, 0, 0.5, 0, 0.42035893, 0, 0.27073672, 0.09934068, 2.2979374, -25.46274)
+
+[node name="Tree17" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.3703085, 0, -0.33596373, 0, 0.5, 0, 0.33596373, 0, 0.3703085, 14.484925, 2.2979374, 1.7405429)
+
+[node name="Tree18" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.3703085, 0, -0.33596373, 0, 0.5, 0, 0.33596373, 0, 0.3703085, 12.68133, 2.2979374, -0.4486766)
+
+[node name="Tree19" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.3703085, 0, -0.33596373, 0, 0.5, 0, 0.33596373, 0, 0.3703085, 11.855051, 2.2979374, -2.0450969)
+
+[node name="Tree20" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.3703085, 0, -0.33596373, 0, 0.5, 0, 0.33596373, 0, 0.3703085, 10.899243, 2.2979374, -3.4777083)
+
+[node name="Tree21" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.3703085, 0, -0.33596373, 0, 0.5, 0, 0.33596373, 0, 0.3703085, 8.994059, 2.2979374, -5.7524037)
+
+[node name="Tree22" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.3703085, 0, -0.33596373, 0, 0.5, 0, 0.33596373, 0, 0.3703085, 7.616254, 2.2979374, -7.8254952)
+
+[node name="Tree23" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.3703085, 0, -0.33596373, 0, 0.5, 0, 0.33596373, 0, 0.3703085, 5.8622007, 2.2979374, -10.430294)
+
+[node name="Tree24" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.3703085, 0, -0.33596373, 0, 0.5, 0, 0.33596373, 0, 0.3703085, 5.8622007, 2.2979374, -10.430294)
+
+[node name="Tree25" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.44464433, 0, -0.22867313, 0, 0.5, 0, 0.22867313, 0, 0.44464433, 26.69105, 2.2979374, 11.134975)
+
+[node name="Tree26" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.44464433, 0, -0.22867313, 0, 0.5, 0, 0.22867313, 0, 0.44464433, 24.382301, 2.2979374, 9.487155)
+
+[node name="Tree27" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.44464433, 0, -0.22867313, 0, 0.5, 0, 0.22867313, 0, 0.44464433, 23.170992, 2.2979374, 8.158989)
+
+[node name="Tree33" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.4886784, 0, -0.10579886, 0, 0.5, 0, 0.10579886, 0, 0.4886784, 33.971554, 2.2979374, 13.607804)
+
+[node name="Tree34" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.4886784, 0, -0.10579886, 0, 0.5, 0, 0.10579886, 0, 0.4886784, 31.314987, 2.2979374, 12.61368)
+
+[node name="Tree35" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.4886784, 0, -0.10579886, 0, 0.5, 0, 0.10579886, 0, 0.4886784, 29.801197, 2.2979374, 11.6442795)
+
+[node name="Tree28" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.3703085, 0, -0.33596373, 0, 0.5, 0, 0.33596373, 0, 0.3703085, 20.498198, 2.2979374, 6.3670754)
+
+[node name="Tree29" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.3703085, 0, -0.33596373, 0, 0.5, 0, 0.33596373, 0, 0.3703085, 18.593014, 2.2979374, 4.0923796)
+
+[node name="Tree30" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.3703085, 0, -0.33596373, 0, 0.5, 0, 0.33596373, 0, 0.3703085, 17.215208, 2.2979374, 2.0192885)
+
+[node name="Tree31" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.3703085, 0, -0.33596373, 0, 0.5, 0, 0.33596373, 0, 0.3703085, 15.461155, 2.2979374, -0.5855093)
+
+[node name="Tree32" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.3703085, 0, -0.33596373, 0, 0.5, 0, 0.33596373, 0, 0.3703085, 15.461155, 2.2979374, -0.5855093)
+
+[node name="Tree106" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.27073672, 0, -0.42035893, 0, 0.5, 0, 0.42035893, 0, 0.27073672, 0.88772297, 2.2979374, -25.925385)
+
+[node name="Tree107" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.27073672, 0, -0.42035893, 0, 0.5, 0, 0.42035893, 0, 0.27073672, -0.2878046, 2.2979374, -28.506813)
+
+[node name="Tree108" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.27073672, 0, -0.42035893, 0, 0.5, 0, 0.42035893, 0, 0.27073672, -0.67274475, 2.2979374, -30.262695)
+
+[node name="Tree109" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.27073672, 0, -0.42035893, 0, 0.5, 0, 0.42035893, 0, 0.27073672, -1.2251968, 2.2979374, -31.893871)
+
+[node name="Tree110" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.27073672, 0, -0.42035893, 0, 0.5, 0, 0.42035893, 0, 0.27073672, -2.4767294, 2.2979374, -34.584156)
+
+[node name="Tree111" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.27073672, 0, -0.42035893, 0, 0.5, 0, 0.42035893, 0, 0.27073672, -3.2710314, 2.2979374, -36.94321)
+
+[node name="Tree112" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.27073672, 0, -0.42035893, 0, 0.5, 0, 0.42035893, 0, 0.27073672, -4.2911453, 2.2979374, -39.913235)
+
+[node name="Tree113" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.27073672, 0, -0.42035893, 0, 0.5, 0, 0.42035893, 0, 0.27073672, -4.2911453, 2.2979374, -39.913235)
+
+[node name="Tree141" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.47650287, 0, 0.15147603, 0, 0.5, 0, -0.15147603, 0, 0.47650287, -8.294067, 2.2979374, -34.640965)
+
+[node name="Tree142" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.47650287, 0, 0.15147603, 0, 0.5, 0, -0.15147603, 0, 0.47650287, -10.778718, 2.2979374, -34.490757)
+
+[node name="Tree143" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.47650287, 0, 0.15147603, 0, 0.5, 0, -0.15147603, 0, 0.47650287, -13.912119, 2.2979374, -34.28225)
+
+[node name="Tree144" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.47650287, 0, 0.15147603, 0, 0.5, 0, -0.15147603, 0, 0.47650287, -10.055684, 2.2979374, -37.53528)
+
+[node name="Tree145" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.47650287, 0, 0.15147603, 0, 0.5, 0, -0.15147603, 0, 0.47650287, -12.540336, 2.2979374, -37.385075)
+
+[node name="Tree146" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.47650287, 0, 0.15147603, 0, 0.5, 0, -0.15147603, 0, 0.47650287, -15.673736, 2.2979374, -37.176563)
+
+[node name="Tree147" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.15947968, 0, 0.47388417, 0, 0.5, 0, -0.47388417, 0, 0.15947968, -28.032713, 2.2979374, -24.917738)
+
+[node name="Tree148" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.15947968, 0, 0.47388417, 0, 0.5, 0, -0.47388417, 0, 0.15947968, -29.380232, 2.2979374, -22.824835)
+
+[node name="Tree149" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.15947968, 0, 0.47388417, 0, 0.5, 0, -0.47388417, 0, 0.15947968, -31.064196, 2.2979374, -20.174189)
+
+[node name="Tree150" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.15947968, 0, 0.47388417, 0, 0.5, 0, -0.47388417, 0, 0.15947968, -31.408556, 2.2979374, -25.207645)
+
+[node name="Tree153" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.3134039, 0, 0.3895869, 0, 0.5, 0, -0.3895869, 0, 0.3134039, -29.091522, 2.2979374, -27.132694)
+
+[node name="Tree151" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.15947968, 0, 0.47388417, 0, 0.5, 0, -0.47388417, 0, 0.15947968, -32.75608, 2.2979374, -23.11474)
+
+[node name="Tree152" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.15947968, 0, 0.47388417, 0, 0.5, 0, -0.47388417, 0, 0.15947968, -34.44004, 2.2979374, -20.464092)
+
+[node name="Tree215" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.38418645, 0, 0.32000116, 0, 0.5, 0, -0.32000116, 0, 0.38418645, -4.179619, 2.2979374, 6.717577)
+
+[node name="Tree216" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.38418645, 0, 0.32000116, 0, 0.5, 0, -0.32000116, 0, 0.38418645, -6.4241395, 2.2979374, 7.7937646)
+
+[node name="Tree217" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.38418645, 0, 0.32000116, 0, 0.5, 0, -0.32000116, 0, 0.38418645, -9.247509, 2.2979374, 9.168623)
+
+[node name="Tree218" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.38418645, 0, 0.32000116, 0, 0.5, 0, -0.32000116, 0, 0.38418645, -6.9027267, 2.2979374, 4.7013807)
+
+[node name="Tree219" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.47109595, 0, 0.16753665, 0, 0.5, 0, -0.16753665, 0, 0.47109595, -5.135642, 2.2979374, 4.276274)
+
+[node name="Tree220" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.38418645, 0, 0.32000116, 0, 0.5, 0, -0.32000116, 0, 0.38418645, -9.147253, 2.2979374, 5.777567)
+
+[node name="Tree221" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.38418645, 0, 0.32000116, 0, 0.5, 0, -0.32000116, 0, 0.38418645, -11.970621, 2.2979374, 7.15243)
+
+[node name="Tree229" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.38418645, 0, 0.32000116, 0, 0.5, 0, -0.32000116, 0, 0.38418645, 15.1254225, 2.2979374, 24.811064)
+
+[node name="Tree230" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.38418645, 0, 0.32000116, 0, 0.5, 0, -0.32000116, 0, 0.38418645, 12.880902, 2.2979374, 25.88725)
+
+[node name="Tree231" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.38418645, 0, 0.32000116, 0, 0.5, 0, -0.32000116, 0, 0.38418645, 10.057532, 2.2979374, 27.26211)
+
+[node name="Tree232" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.38418645, 0, 0.32000116, 0, 0.5, 0, -0.32000116, 0, 0.38418645, 12.402314, 2.2979374, 22.794868)
+
+[node name="Tree233" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.47109595, 0, 0.16753665, 0, 0.5, 0, -0.16753665, 0, 0.47109595, 14.169399, 2.2979374, 22.36976)
+
+[node name="Tree234" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.38418645, 0, 0.32000116, 0, 0.5, 0, -0.32000116, 0, 0.38418645, 10.157788, 2.2979374, 23.871054)
+
+[node name="Tree235" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.38418645, 0, 0.32000116, 0, 0.5, 0, -0.32000116, 0, 0.38418645, 7.33442, 2.2979374, 25.245916)
+
+[node name="Tree222" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.38418645, 0, 0.32000116, 0, 0.5, 0, -0.32000116, 0, 0.38418645, 12.39063, 2.2979374, -1.2221794)
+
+[node name="Tree223" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.38418645, 0, 0.32000116, 0, 0.5, 0, -0.32000116, 0, 0.38418645, 10.146109, 2.2979374, -0.1459918)
+
+[node name="Tree224" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.38418645, 0, 0.32000116, 0, 0.5, 0, -0.32000116, 0, 0.38418645, 7.3227396, 2.2979374, 1.2288666)
+
+[node name="Tree225" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.38418645, 0, 0.32000116, 0, 0.5, 0, -0.32000116, 0, 0.38418645, 9.667522, 2.2979374, -3.2383757)
+
+[node name="Tree226" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.47109595, 0, 0.16753665, 0, 0.5, 0, -0.16753665, 0, 0.47109595, 12.649759, 2.2979374, -3.6634822)
+
+[node name="Tree227" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.38418645, 0, 0.32000116, 0, 0.5, 0, -0.32000116, 0, 0.38418645, 7.4229956, 2.2979374, -2.1621895)
+
+[node name="Tree228" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.38418645, 0, 0.32000116, 0, 0.5, 0, -0.32000116, 0, 0.38418645, 5.3033533, 2.2979374, -0.78732634)
+
+[node name="Tree236" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.2689147, 0, 0.4215268, 0, 0.5, 0, -0.4215268, 0, 0.2689147, 28.019884, 2.2979374, 14.177032)
+
+[node name="Tree237" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.2689147, 0, 0.4215268, 0, 0.5, 0, -0.4215268, 0, 0.2689147, 26.207977, 2.2979374, 15.883799)
+
+[node name="Tree238" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.2689147, 0, 0.4215268, 0, 0.5, 0, -0.4215268, 0, 0.2689147, 23.935205, 2.2979374, 18.050858)
+
+[node name="Tree239" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.2689147, 0, 0.4215268, 0, 0.5, 0, -0.4215268, 0, 0.2689147, 24.81323, 2.2979374, 13.082626)
+
+[node name="Tree240" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.2689147, 0, 0.4215268, 0, 0.5, 0, -0.4215268, 0, 0.2689147, 23.001316, 2.2979374, 14.789393)
+
+[node name="Tree241" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.2689147, 0, 0.4215268, 0, 0.5, 0, -0.4215268, 0, 0.2689147, 20.739483, 2.2979374, 16.742832)
+
+[node name="Tree114" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.27073672, 0, -0.42035893, 0, 0.5, 0, 0.42035893, 0, 0.27073672, 7.6115828, 2.2979374, -13.931662)
+
+[node name="Tree115" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.27073672, 0, -0.42035893, 0, 0.5, 0, 0.42035893, 0, 0.27073672, 6.436055, 2.2979374, -16.51309)
+
+[node name="Tree116" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.27073672, 0, -0.42035893, 0, 0.5, 0, 0.42035893, 0, 0.27073672, 6.051115, 2.2979374, -18.26897)
+
+[node name="Tree117" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.27073672, 0, -0.42035893, 0, 0.5, 0, 0.42035893, 0, 0.27073672, 5.498663, 2.2979374, -19.900148)
+
+[node name="Tree118" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.27073672, 0, -0.42035893, 0, 0.5, 0, 0.42035893, 0, 0.27073672, 4.2471304, 2.2979374, -22.590433)
+
+[node name="Tree119" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.27073672, 0, -0.42035893, 0, 0.5, 0, 0.42035893, 0, 0.27073672, 3.4528286, 2.2979374, -24.949488)
+
+[node name="Tree120" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.27073672, 0, -0.42035893, 0, 0.5, 0, 0.42035893, 0, 0.27073672, 2.4327147, 2.2979374, -27.919512)
+
+[node name="Tree121" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.27073672, 0, -0.42035893, 0, 0.5, 0, 0.42035893, 0, 0.27073672, 2.4327147, 2.2979374, -27.919512)
+
+[node name="Tree122" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.3703085, 0, -0.33596373, 0, 0.5, 0, 0.33596373, 0, 0.3703085, 16.818298, 2.2979374, -0.71622896)
+
+[node name="Tree123" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.3703085, 0, -0.33596373, 0, 0.5, 0, 0.33596373, 0, 0.3703085, 15.014704, 2.2979374, -2.9054484)
+
+[node name="Tree124" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.3703085, 0, -0.33596373, 0, 0.5, 0, 0.33596373, 0, 0.3703085, 14.188425, 2.2979374, -4.5018687)
+
+[node name="Tree125" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.3703085, 0, -0.33596373, 0, 0.5, 0, 0.33596373, 0, 0.3703085, 13.232617, 2.2979374, -5.9344807)
+
+[node name="Tree126" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.3703085, 0, -0.33596373, 0, 0.5, 0, 0.33596373, 0, 0.3703085, 11.327433, 2.2979374, -8.209175)
+
+[node name="Tree127" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.3703085, 0, -0.33596373, 0, 0.5, 0, 0.33596373, 0, 0.3703085, 9.949628, 2.2979374, -10.282267)
+
+[node name="Tree128" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.3703085, 0, -0.33596373, 0, 0.5, 0, 0.33596373, 0, 0.3703085, 8.195575, 2.2979374, -12.887066)
+
+[node name="Tree129" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.3703085, 0, -0.33596373, 0, 0.5, 0, 0.33596373, 0, 0.3703085, 8.195575, 2.2979374, -12.887066)
+
+[node name="Tree130" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.44464433, 0, -0.22867313, 0, 0.5, 0, 0.22867313, 0, 0.44464433, 29.024424, 2.2979374, 8.678204)
+
+[node name="Tree131" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.44464433, 0, -0.22867313, 0, 0.5, 0, 0.22867313, 0, 0.44464433, 26.715675, 2.2979374, 7.030383)
+
+[node name="Tree132" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.44464433, 0, -0.22867313, 0, 0.5, 0, 0.22867313, 0, 0.44464433, 25.504366, 2.2979374, 5.702217)
+
+[node name="Tree133" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.4886784, 0, -0.10579886, 0, 0.5, 0, 0.10579886, 0, 0.4886784, 36.304928, 2.2979374, 11.151032)
+
+[node name="Tree134" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.4886784, 0, -0.10579886, 0, 0.5, 0, 0.10579886, 0, 0.4886784, 33.64836, 2.2979374, 10.156908)
+
+[node name="Tree135" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.4886784, 0, -0.10579886, 0, 0.5, 0, 0.10579886, 0, 0.4886784, 32.13457, 2.2979374, 9.187508)
+
+[node name="Tree136" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.3703085, 0, -0.33596373, 0, 0.5, 0, 0.33596373, 0, 0.3703085, 22.831572, 2.2979374, 3.9103036)
+
+[node name="Tree137" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.3703085, 0, -0.33596373, 0, 0.5, 0, 0.33596373, 0, 0.3703085, 20.926388, 2.2979374, 1.6356077)
+
+[node name="Tree138" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.3703085, 0, -0.33596373, 0, 0.5, 0, 0.33596373, 0, 0.3703085, 19.548582, 2.2979374, -0.4374833)
+
+[node name="Tree139" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.3703085, 0, -0.33596373, 0, 0.5, 0, 0.33596373, 0, 0.3703085, 17.794529, 2.2979374, -3.0422812)
+
+[node name="Tree140" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.3703085, 0, -0.33596373, 0, 0.5, 0, 0.33596373, 0, 0.3703085, 17.794529, 2.2979374, -3.0422812)
+
+[node name="Tree154" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.54147345, 0, -0.84071785, 0, 1, 0, 0.84071785, 0, 0.54147345, 0.42642307, 5.1413746, -37.456463)
+
+[node name="Tree155" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.54147345, 0, -0.84071785, 0, 1, 0, 0.84071785, 0, 0.54147345, 8.170397, 5.1413746, -22.492716)
+
+[node name="Tree156" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.54147345, 0, -0.84071785, 0, 1, 0, 0.84071785, 0, 0.54147345, 7.150283, 5.1413746, -25.46274)
+
+[node name="Tree157" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.54147345, 0, -0.84071785, 0, 1, 0, 0.84071785, 0, 0.54147345, 7.150283, 5.1413746, -25.46274)
+
+[node name="Tree158" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.54147345, 0, -0.84071785, 0, 1, 0, 0.84071785, 0, 0.54147345, 7.9386654, 5.1413746, -25.925385)
+
+[node name="Tree159" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.54147345, 0, -0.84071785, 0, 1, 0, 0.84071785, 0, 0.54147345, 6.763138, 5.1413746, -28.506813)
+
+[node name="Tree160" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.54147345, 0, -0.84071785, 0, 1, 0, 0.84071785, 0, 0.54147345, 6.3781977, 5.1413746, -30.262695)
+
+[node name="Tree161" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.54147345, 0, -0.84071785, 0, 1, 0, 0.84071785, 0, 0.54147345, 5.8257456, 5.1413746, -31.893871)
+
+[node name="Tree162" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.54147345, 0, -0.84071785, 0, 1, 0, 0.84071785, 0, 0.54147345, 4.574213, 5.1413746, -34.584156)
+
+[node name="Tree163" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.54147345, 0, -0.84071785, 0, 1, 0, 0.84071785, 0, 0.54147345, 3.779911, 5.1413746, -36.94321)
+
+[node name="Tree164" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.54147345, 0, -0.84071785, 0, 1, 0, 0.84071785, 0, 0.54147345, 14.662525, 5.1413746, -13.931662)
+
+[node name="Tree165" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.54147345, 0, -0.84071785, 0, 1, 0, 0.84071785, 0, 0.54147345, 13.486998, 5.1413746, -16.51309)
+
+[node name="Tree166" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.54147345, 0, -0.84071785, 0, 1, 0, 0.84071785, 0, 0.54147345, 13.102057, 5.1413746, -18.26897)
+
+[node name="Tree167" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.54147345, 0, -0.84071785, 0, 1, 0, 0.84071785, 0, 0.54147345, 12.549605, 5.1413746, -19.900148)
+
+[node name="Tree168" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.54147345, 0, -0.84071785, 0, 1, 0, 0.84071785, 0, 0.54147345, 11.298073, 5.1413746, -22.590433)
+
+[node name="Tree169" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.54147345, 0, -0.84071785, 0, 1, 0, 0.84071785, 0, 0.54147345, 10.503771, 5.1413746, -24.949488)
+
+[node name="Tree170" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.54147345, 0, -0.84071785, 0, 1, 0, 0.84071785, 0, 0.54147345, 9.483657, 5.1413746, -27.919512)
+
+[node name="Tree171" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.54147345, 0, -0.84071785, 0, 1, 0, 0.84071785, 0, 0.54147345, 9.483657, 5.1413746, -27.919512)
+
+[node name="Tree172" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.740617, 0, -0.67192745, 0, 1, 0, 0.67192745, 0, 0.740617, 23.86924, 5.1413746, -0.71622896)
+
+[node name="Tree173" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.740617, 0, -0.67192745, 0, 1, 0, 0.67192745, 0, 0.740617, 22.065647, 5.1413746, -2.9054484)
+
+[node name="Tree174" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.740617, 0, -0.67192745, 0, 1, 0, 0.67192745, 0, 0.740617, 21.239368, 5.1413746, -4.5018687)
+
+[node name="Tree175" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.740617, 0, -0.67192745, 0, 1, 0, 0.67192745, 0, 0.740617, 20.28356, 5.1413746, -5.9344807)
+
+[node name="Tree176" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.740617, 0, -0.67192745, 0, 1, 0, 0.67192745, 0, 0.740617, 18.378376, 5.1413746, -8.209175)
+
+[node name="Tree177" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.740617, 0, -0.67192745, 0, 1, 0, 0.67192745, 0, 0.740617, 17.00057, 5.1413746, -10.282267)
+
+[node name="Tree178" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.740617, 0, -0.67192745, 0, 1, 0, 0.67192745, 0, 0.740617, 15.246517, 5.1413746, -12.887066)
+
+[node name="Tree179" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.740617, 0, -0.67192745, 0, 1, 0, 0.67192745, 0, 0.740617, 15.246517, 5.1413746, -12.887066)
+
+[node name="Tree180" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.88928866, 0, -0.4573463, 0, 1, 0, 0.4573463, 0, 0.88928866, 33.766617, 5.1413746, 7.030383)
+
+[node name="Tree181" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.88928866, 0, -0.4573463, 0, 1, 0, 0.4573463, 0, 0.88928866, 32.55531, 5.1413746, 5.702217)
+
+[node name="Tree182" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.740617, 0, -0.67192745, 0, 1, 0, 0.67192745, 0, 0.740617, 29.882515, 5.1413746, 3.9103036)
+
+[node name="Tree183" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.740617, 0, -0.67192745, 0, 1, 0, 0.67192745, 0, 0.740617, 27.97733, 5.1413746, 1.6356077)
+
+[node name="Tree184" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.740617, 0, -0.67192745, 0, 1, 0, 0.67192745, 0, 0.740617, 26.599525, 5.1413746, -0.4374833)
+
+[node name="Tree185" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.740617, 0, -0.67192745, 0, 1, 0, 0.67192745, 0, 0.740617, 24.84547, 5.1413746, -3.0422812)
+
+[node name="Tree186" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(0.740617, 0, -0.67192745, 0, 1, 0, 0.67192745, 0, 0.740617, 24.84547, 5.1413746, -3.0422812)
+
+[node name="Tree187" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.6450576, 0, 0.76413393, 0, 1, 0, -0.76413393, 0, -0.6450576, 1.2675152, 5.1413746, 34.70607)
+
+[node name="Tree242" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.9299499, 0, -0.36768636, 0, 1, 0, 0.36768636, 0, -0.9299499, 13.160248, 5.1413746, 27.72951)
+
+[node name="Tree243" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.9299499, 0, -0.36768636, 0, 1, 0, 0.36768636, 0, -0.9299499, 9.404783, 5.1413746, 30.24692)
+
+[node name="Tree244" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.9299499, 0, -0.36768636, 0, 1, 0, 0.36768636, 0, -0.9299499, 17.585426, 5.1413746, 27.72951)
+
+[node name="Tree245" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.9299499, 0, -0.36768636, 0, 1, 0, 0.36768636, 0, -0.9299499, 13.829962, 5.1413746, 30.24692)
+
+[node name="Tree246" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.3515803, 0, -0.93615776, 0, 1, 0, 0.93615776, 0, -0.3515803, 27.347374, 5.1413746, 18.499954)
+
+[node name="Tree247" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.3515803, 0, -0.93615776, 0, 1, 0, 0.93615776, 0, -0.3515803, 26.693016, 5.1413746, 22.973509)
+
+[node name="Tree248" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.3515803, 0, -0.93615776, 0, 1, 0, 0.93615776, 0, -0.3515803, 30.317394, 5.1413746, 15.219532)
+
+[node name="Tree249" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.3515803, 0, -0.93615776, 0, 1, 0, 0.93615776, 0, -0.3515803, 29.663036, 5.1413746, 19.693087)
+
+[node name="Tree188" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.6450576, 0, 0.76413393, 0, 1, 0, -0.76413393, 0, -0.6450576, -6.9423904, 5.1413746, 23.676239)
+
+[node name="Tree189" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.6450576, 0, 0.76413393, 0, 1, 0, -0.76413393, 0, -0.6450576, -6.9423904, 5.1413746, 23.676239)
+
+[node name="Tree190" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.6450576, 0, 0.76413393, 0, 1, 0, -0.76413393, 0, -0.6450576, -7.664755, 5.1413746, 24.236393)
+
+[node name="Tree191" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.6450576, 0, 0.76413393, 0, 1, 0, -0.76413393, 0, -0.6450576, -6.1671295, 5.1413746, 26.645285)
+
+[node name="Tree192" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.6450576, 0, 0.76413393, 0, 1, 0, -0.76413393, 0, -0.6450576, -5.559659, 5.1413746, 28.337112)
+
+[node name="Tree193" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.6450576, 0, 0.76413393, 0, 1, 0, -0.76413393, 0, -0.6450576, -4.8020973, 5.1413746, 29.883736)
+
+[node name="Tree194" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.6450576, 0, 0.76413393, 0, 1, 0, -0.76413393, 0, -0.6450576, -3.2151031, 5.1413746, 32.39081)
+
+[node name="Tree195" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.6450576, 0, 0.76413393, 0, 1, 0, -0.76413393, 0, -0.6450576, -2.1241302, 5.1413746, 34.62818)
+
+[node name="Tree196" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.6450576, 0, 0.76413393, 0, 1, 0, -0.76413393, 0, -0.6450576, -15.874657, 5.1413746, 13.206561)
+
+[node name="Tree214" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.6450576, 0, 0.76413393, 0, 1, 0, -0.76413393, 0, -0.6450576, -27.938494, 5.1413746, 8.370262)
+
+[node name="Tree211" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.6450576, 0, 0.76413393, 0, 1, 0, -0.76413393, 0, -0.6450576, -20.444927, 5.1413746, 9.241876)
+
+[node name="Tree212" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.6450576, 0, 0.76413393, 0, 1, 0, -0.76413393, 0, -0.6450576, -20.444927, 5.1413746, 12.897554)
+
+[node name="Tree213" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.6450576, 0, 0.76413393, 0, 1, 0, -0.76413393, 0, -0.6450576, -20.444927, 5.1413746, 12.897554)
+
+[node name="Tree197" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.6450576, 0, 0.76413393, 0, 1, 0, -0.76413393, 0, -0.6450576, -14.377031, 5.1413746, 15.615453)
+
+[node name="Tree198" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.6450576, 0, 0.76413393, 0, 1, 0, -0.76413393, 0, -0.6450576, -13.769562, 5.1413746, 17.30728)
+
+[node name="Tree199" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.6450576, 0, 0.76413393, 0, 1, 0, -0.76413393, 0, -0.6450576, -13.012001, 5.1413746, 18.853903)
+
+[node name="Tree200" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.6450576, 0, 0.76413393, 0, 1, 0, -0.76413393, 0, -0.6450576, -11.425007, 5.1413746, 21.360977)
+
+[node name="Tree201" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.6450576, 0, 0.76413393, 0, 1, 0, -0.76413393, 0, -0.6450576, -10.33403, 5.1413746, 23.598347)
+
+[node name="Tree202" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.6450576, 0, 0.76413393, 0, 1, 0, -0.76413393, 0, -0.6450576, -8.940577, 5.1413746, 26.412588)
+
+[node name="Tree203" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.6450576, 0, 0.76413393, 0, 1, 0, -0.76413393, 0, -0.6450576, -8.940577, 5.1413746, 26.412588)
+
+[node name="Tree204" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.9407034, 0, 0.3392306, 0, 1, 0, -0.3392306, 0, -0.9407034, -37.514973, 5.1413746, -5.125662)
+
+[node name="Tree205" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.9407034, 0, 0.3392306, 0, 1, 0, -0.3392306, 0, -0.9407034, -36.142975, 5.1413746, -3.9642315)
+
+[node name="Tree206" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.82085025, 0, 0.5711435, 0, 1, 0, -0.5711435, 0, -0.82085025, -33.262, 5.1413746, -2.5307846)
+
+[node name="Tree207" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.82085025, 0, 0.5711435, 0, 1, 0, -0.5711435, 0, -0.82085025, -31.080204, 5.1413746, -0.5198803)
+
+[node name="Tree208" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.82085025, 0, 0.5711435, 0, 1, 0, -0.5711435, 0, -0.82085025, -29.44733, 5.1413746, 1.3588905)
+
+[node name="Tree209" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.82085025, 0, 0.5711435, 0, 1, 0, -0.5711435, 0, -0.82085025, -27.372974, 5.1413746, 3.7165852)
+
+[node name="Tree210" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.82085025, 0, 0.5711435, 0, 1, 0, -0.5711435, 0, -0.82085025, -27.372974, 5.1413746, 3.7165852)
+
+[node name="Tree36" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, 3.236209, 2.2979374, 24.742147)
+
+[node name="Tree37" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, 4.854639, 2.2979374, 27.071592)
+
+[node name="Tree38" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, 5.547537, 2.2979374, 28.730265)
+
+[node name="Tree39" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, 6.382928, 2.2979374, 30.236273)
+
+[node name="Tree40" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, 8.095616, 2.2979374, 32.659218)
+
+[node name="Tree41" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, 9.29919, 2.2979374, 34.83809)
+
+[node name="Tree42" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, 10.834249, 2.2979374, 37.577667)
+
+[node name="Tree43" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, 10.834249, 2.2979374, 37.577667)
+
+[node name="Tree44" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, -5.525099, 2.2979374, 14.145018)
+
+[node name="Tree45" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, -3.906663, 2.2979374, 16.47446)
+
+[node name="Tree46" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, -3.2137685, 2.2979374, 18.133131)
+
+[node name="Tree47" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, -2.378377, 2.2979374, 19.639143)
+
+[node name="Tree48" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, -0.66568947, 2.2979374, 22.062088)
+
+[node name="Tree49" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, 0.53788376, 2.2979374, 24.240953)
+
+[node name="Tree50" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, 2.0729418, 2.2979374, 26.98053)
+
+[node name="Tree51" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, 2.0729418, 2.2979374, 26.98053)
+
+[node name="Tree52" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.42444435, 0, 0.2642858, 0, 0.5, 0, -0.2642858, 0, -0.42444435, -16.947786, 2.2979374, 2.7901268)
+
+[node name="Tree53" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.42444435, 0, 0.2642858, 0, 0.5, 0, -0.2642858, 0, -0.42444435, -14.781595, 2.2979374, 4.621317)
+
+[node name="Tree54" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.42444435, 0, 0.2642858, 0, 0.5, 0, -0.2642858, 0, -0.42444435, -13.683012, 2.2979374, 6.044136)
+
+[node name="Tree55" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.42444435, 0, 0.2642858, 0, 0.5, 0, -0.2642858, 0, -0.42444435, -12.486303, 2.2979374, 7.2826138)
+
+[node name="Tree56" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.42444435, 0, 0.2642858, 0, 0.5, 0, -0.2642858, 0, -0.42444435, -10.204868, 2.2979374, 9.179721)
+
+[node name="Tree57" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.42444435, 0, 0.2642858, 0, 0.5, 0, -0.2642858, 0, -0.42444435, -8.478373, 2.2979374, 10.97284)
+
+[node name="Tree58" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.42444435, 0, 0.2642858, 0, 0.5, 0, -0.2642858, 0, -0.42444435, -6.2865677, 2.2979374, 13.221766)
+
+[node name="Tree59" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.42444435, 0, 0.2642858, 0, 0.5, 0, -0.2642858, 0, -0.42444435, -6.2865677, 2.2979374, 13.221766)
+
+[node name="Tree60" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.29818258, 0, 0.40135667, 0, 0.5, 0, -0.40135667, 0, -0.29818258, -28.316965, 2.2979374, -11.883462)
+
+[node name="Tree61" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.29818258, 0, 0.40135667, 0, 0.5, 0, -0.40135667, 0, -0.29818258, -26.971806, 2.2979374, -9.386228)
+
+[node name="Tree62" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.29818258, 0, 0.40135667, 0, 0.5, 0, -0.40135667, 0, -0.29818258, -26.47056, 2.2979374, -7.6599445)
+
+[node name="Tree63" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.39190084, 0, 0.31050542, 0, 0.5, 0, -0.31050542, 0, -0.39190084, -33.76015, 2.2979374, -17.314144)
+
+[node name="Tree64" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.39190084, 0, 0.31050542, 0, 0.5, 0, -0.31050542, 0, -0.39190084, -31.814503, 2.2979374, -15.250152)
+
+[node name="Tree65" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.39190084, 0, 0.31050542, 0, 0.5, 0, -0.31050542, 0, -0.39190084, -30.883541, 2.2979374, -13.712423)
+
+[node name="Tree66" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.3912226, 0, 0.31135973, 0, 0.5, 0, -0.31135973, 0, -0.3912226, -24.176327, 2.2979374, -6.2748914)
+
+[node name="Tree67" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.3912226, 0, 0.31135973, 0, 0.5, 0, -0.31135973, 0, -0.3912226, -22.128288, 2.2979374, -4.127921)
+
+[node name="Tree68" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.3912226, 0, 0.31135973, 0, 0.5, 0, -0.31135973, 0, -0.3912226, -20.61954, 2.2979374, -2.1480896)
+
+[node name="Tree69" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.42444435, 0, 0.2642858, 0, 0.5, 0, -0.2642858, 0, -0.42444435, -17.49208, 2.2979374, 5.253315)
+
+[node name="Tree70" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.3912226, 0, 0.31135973, 0, 0.5, 0, -0.31135973, 0, -0.3912226, -18.701002, 2.2979374, 0.33805323)
+
+[node name="Tree71" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, -1.4467707, 2.2979374, 26.035566)
+
+[node name="Tree72" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, 0.17165947, 2.2979374, 28.365011)
+
+[node name="Tree73" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, 0.86455727, 2.2979374, 30.023684)
+
+[node name="Tree74" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, 1.6999483, 2.2979374, 31.529692)
+
+[node name="Tree75" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, 3.4126368, 2.2979374, 33.952637)
+
+[node name="Tree76" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, 4.61621, 2.2979374, 36.131508)
+
+[node name="Tree77" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, 6.151269, 2.2979374, 38.871086)
+
+[node name="Tree78" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, 6.151269, 2.2979374, 38.871086)
+
+[node name="Tree79" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, -10.208078, 2.2979374, 15.4384365)
+
+[node name="Tree80" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, -8.589643, 2.2979374, 17.76788)
+
+[node name="Tree81" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, -7.896748, 2.2979374, 19.42655)
+
+[node name="Tree82" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, -7.0613565, 2.2979374, 20.932562)
+
+[node name="Tree83" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, -5.348669, 2.2979374, 23.355507)
+
+[node name="Tree84" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, -4.145096, 2.2979374, 25.534372)
+
+[node name="Tree85" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, -2.6100378, 2.2979374, 28.273949)
+
+[node name="Tree86" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.3415796, 0, 0.36513478, 0, 0.5, 0, -0.36513478, 0, -0.3415796, -2.6100378, 2.2979374, 28.273949)
+
+[node name="Tree87" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.42444435, 0, 0.2642858, 0, 0.5, 0, -0.2642858, 0, -0.42444435, -21.630766, 2.2979374, 4.0835457)
+
+[node name="Tree88" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.42444435, 0, 0.2642858, 0, 0.5, 0, -0.2642858, 0, -0.42444435, -19.464575, 2.2979374, 5.914736)
+
+[node name="Tree89" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.42444435, 0, 0.2642858, 0, 0.5, 0, -0.2642858, 0, -0.42444435, -18.365992, 2.2979374, 7.337555)
+
+[node name="Tree90" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.42444435, 0, 0.2642858, 0, 0.5, 0, -0.2642858, 0, -0.42444435, -17.169283, 2.2979374, 8.576033)
+
+[node name="Tree91" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.42444435, 0, 0.2642858, 0, 0.5, 0, -0.2642858, 0, -0.42444435, -14.887848, 2.2979374, 10.47314)
+
+[node name="Tree92" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.42444435, 0, 0.2642858, 0, 0.5, 0, -0.2642858, 0, -0.42444435, -13.161352, 2.2979374, 12.266259)
+
+[node name="Tree93" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.42444435, 0, 0.2642858, 0, 0.5, 0, -0.2642858, 0, -0.42444435, -10.969547, 2.2979374, 14.515185)
+
+[node name="Tree94" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.42444435, 0, 0.2642858, 0, 0.5, 0, -0.2642858, 0, -0.42444435, -10.969547, 2.2979374, 14.515185)
+
+[node name="Tree95" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.29818258, 0, 0.40135667, 0, 0.5, 0, -0.40135667, 0, -0.29818258, -32.999947, 2.2979374, -10.590043)
+
+[node name="Tree96" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.29818258, 0, 0.40135667, 0, 0.5, 0, -0.40135667, 0, -0.29818258, -31.654785, 2.2979374, -8.092809)
+
+[node name="Tree97" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.29818258, 0, 0.40135667, 0, 0.5, 0, -0.40135667, 0, -0.29818258, -31.15354, 2.2979374, -6.3665257)
+
+[node name="Tree98" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.39190084, 0, 0.31050542, 0, 0.5, 0, -0.31050542, 0, -0.39190084, -38.44313, 2.2979374, -16.020725)
+
+[node name="Tree99" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.39190084, 0, 0.31050542, 0, 0.5, 0, -0.31050542, 0, -0.39190084, -36.497482, 2.2979374, -13.956733)
+
+[node name="Tree100" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.39190084, 0, 0.31050542, 0, 0.5, 0, -0.31050542, 0, -0.39190084, -35.56652, 2.2979374, -12.419004)
+
+[node name="Tree101" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.3912226, 0, 0.31135973, 0, 0.5, 0, -0.31135973, 0, -0.3912226, -28.859306, 2.2979374, -4.9814725)
+
+[node name="Tree102" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.3912226, 0, 0.31135973, 0, 0.5, 0, -0.31135973, 0, -0.3912226, -26.811268, 2.2979374, -2.8345022)
+
+[node name="Tree103" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.3912226, 0, 0.31135973, 0, 0.5, 0, -0.31135973, 0, -0.3912226, -25.302519, 2.2979374, -0.85467076)
+
+[node name="Tree104" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.42444435, 0, 0.2642858, 0, 0.5, 0, -0.2642858, 0, -0.42444435, -22.17506, 2.2979374, 6.546734)
+
+[node name="Tree105" parent="trees" instance=ExtResource("2_bprwr")]
+transform = Transform3D(-0.3912226, 0, 0.31135973, 0, 0.5, 0, -0.31135973, 0, -0.3912226, -23.383982, 2.2979374, 1.6314721)
+
+[node name="Eric" parent="." instance=ExtResource("5_lq0wt")]
+transform = Transform3D(0.4, 0, 0, 0, 0.39846155, 0, 0, 0, 0.4, -4.902943, 1.0035412, 0.25678062)
+
+[node name="SpotLight3D" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.023577198, 0.999722, 0, -0.999722, 0.023577198, -21.694948, 5.521249, -30.509993)
+spot_range = 8.287112
+spot_angle = 72.057785
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.0235772, 0.99972206, 0, -0.99972206, 0.0235772, 0.11026573, 3.6378307, 1.7768525)
+spot_range = 8.287112
+spot_angle = 72.057785
+
+[node name="PlayerCharacter" parent="." instance=ExtResource("6_58iof")]
+transform = Transform3D(-0.99575526, 0, -0.09204042, 0, 1, 0, 0.09204042, 0, -0.99575526, -21.901077, 1.569829, -32.80474)
+
+[node name="home" parent="." instance=ExtResource("7_jaqrr")]
+transform = Transform3D(-2.6988587, 0, -2.9523146, 0, 4, 0, 2.9523146, 0, -2.6988587, -21.57799, -0.3416319, -30.827248)
+
+[node name="hut" parent="." instance=ExtResource("7_rx06t")]
+transform = Transform3D(2.6180506, 0, 1.4648587, 0, 3, 0, -1.4648587, 0, 2.6180506, 1.2932777, 0, 3.9660873)
+
+[node name="LevelSwitchZone" parent="." instance=ExtResource("8_rx06t")]
+transform = Transform3D(-3.5964572, 0, -3.4735436, 0, 5.4982104, 0, 3.4735436, 0, -3.5964572, 17.878258, 0, 20.351334)
+level_to_switch_to = ExtResource("9_h02uc")
+
+[connection signal="explode" from="Eric" to="hut" method="_on_eric_explode"]

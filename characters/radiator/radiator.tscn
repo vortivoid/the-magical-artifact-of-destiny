@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://b4g6l6wi1exgn"]
+
+[ext_resource type="PackedScene" uid="uid://bo76ikpdb0wv8" path="res://characters/radiator/model/tmaod-radiator.gltf" id="1_bkblf"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bkblf"]
+size = Vector3(5.899658, 4.463867, 1)
+
+[node name="Radiator" type="MeshInstance3D"]
+
+[node name="blockbench_export" parent="." instance=ExtResource("1_bkblf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06078589, 0, 0.08819699)
+
+[node name="Area3D" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3407927, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013793945, 0.17236328, 0)
+shape = SubResource("BoxShape3D_bkblf")

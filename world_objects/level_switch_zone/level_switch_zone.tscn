@@ -1,0 +1,43 @@
+[gd_scene load_steps=7 format=3 uid="uid://bjcg3jwlfcpjh"]
+
+[ext_resource type="Script" uid="uid://d2p56yd332a04" path="res://world_objects/level_switch_zone/level_switch_zone.gd" id="1_vxpm7"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_phjhi"]
+transparency = 1
+albedo_color = Color(0, 0, 0, 0.7411765)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_vxpm7"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_an6fi"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vxpm7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_phjhi"]
+size = Vector3(1.8252563, 1.9087524, 1)
+
+[node name="LevelSwitchZone" type="Node3D"]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
+script = ExtResource("1_vxpm7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.8942358, 0, 0, 0, 1, 0, 0, 0, 1.0871326, 0, 0, -0.12224746)
+material_override = SubResource("StandardMaterial3D_phjhi")
+mesh = SubResource("CylinderMesh_vxpm7")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.8942358, 0, 0, 0, 1.925671, 0, 0, 0, 0.6195321, 0, 0, -0.6646525)
+material_override = SubResource("StandardMaterial3D_an6fi")
+mesh = SubResource("BoxMesh_vxpm7")
+
+[node name="Area3D" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.22278762)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.001373291, -0.0128479, -0.24693885)
+shape = SubResource("BoxShape3D_phjhi")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
