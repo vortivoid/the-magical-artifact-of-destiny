@@ -1,11 +1,13 @@
-[gd_scene load_steps=3 format=3 uid="uid://b4g6l6wi1exgn"]
+[gd_scene load_steps=4 format=3 uid="uid://b4g6l6wi1exgn"]
 
 [ext_resource type="PackedScene" uid="uid://bo76ikpdb0wv8" path="res://characters/radiator/model/tmaod-radiator.gltf" id="1_bkblf"]
+[ext_resource type="Script" uid="uid://dk7wp5lkakmla" path="res://characters/radiator/radiator.gd" id="1_j0ojs"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bkblf"]
 size = Vector3(5.899658, 4.463867, 1)
 
 [node name="Radiator" type="MeshInstance3D"]
+script = ExtResource("1_j0ojs")
 
 [node name="blockbench_export" parent="." instance=ExtResource("1_bkblf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06078589, 0, 0.08819699)

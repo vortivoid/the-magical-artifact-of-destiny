@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://begm2l6ur3tgs"]
+
+[ext_resource type="ArrayMesh" uid="uid://crk40w4q17btu" path="res://items/hairy_nose/tmaod-hairy-nose.obj" id="1_vpqdi"]
+[ext_resource type="Script" uid="uid://bghuxdw45poqt" path="res://items/hairy_nose/hairy_nose.gd" id="2_q0dhv"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q0dhv"]
+size = Vector3(1.2339478, 1.3651733, 1.3793945)
+
+[node name="HairyNose" type="MeshInstance3D"]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 0)
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("1_vpqdi")
+script = ExtResource("2_q0dhv")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2044061, 0)
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(0.99999034, 0, 0, 0, 1, 0, 0, 0, 0.99999034, -0.005523588, 1.1907046, -0.1896971)
+shape = SubResource("BoxShape3D_q0dhv")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

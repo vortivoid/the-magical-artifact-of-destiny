@@ -7,7 +7,7 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_iwpo4"]
 
-[node name="PlayerCharacter" type="CharacterBody3D"]
+[node name="PlayerCharacter" type="CharacterBody3D" groups=["player"]]
 script = ExtResource("1_mjudt")
 
 [node name="ControllableFPSCamera" parent="." instance=ExtResource("4_ar13e")]

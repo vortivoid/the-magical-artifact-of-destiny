@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://barocexhcddqg"]
+
+[ext_resource type="ArrayMesh" uid="uid://dgnhlbm0j3hi7" path="res://items/hairy_earlobe/tmaod-hairy-earlobe.obj" id="1_bvtqx"]
+[ext_resource type="Script" uid="uid://df0fmfm1rpqyk" path="res://items/hairy_earlobe/hairy_earlobe.gd" id="2_quy61"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bvtqx"]
+size = Vector3(1.2339478, 1.3651733, 1.3793945)
+
+[node name="HairyEarlobe" type="MeshInstance3D"]
+mesh = ExtResource("1_bvtqx")
+script = ExtResource("2_quy61")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2044061, 0)
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(0.99999034, 0, 0, 0, 1, 0, 0, 0, 0.99999034, -0.005523588, 1.1907046, -0.1896971)
+shape = SubResource("BoxShape3D_bvtqx")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

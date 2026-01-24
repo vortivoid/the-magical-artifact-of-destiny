@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://dp15bhdpjssuw"]
+
+[ext_resource type="Script" uid="uid://c7ij8s6xw5hib" path="res://characters/radiator/fake_radiator.gd" id="1_4emef"]
+[ext_resource type="PackedScene" uid="uid://bo76ikpdb0wv8" path="res://characters/radiator/model/tmaod-radiator.gltf" id="1_y6vdj"]
+[ext_resource type="AudioStream" uid="uid://b8ifpjx6hrpp8" path="res://characters/radiator/audio/tmaod_radiator_laugh.wav" id="3_b7qh7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4emef"]
+size = Vector3(5.899658, 4.463867, 1)
+
+[node name="fake_radiator" type="Node3D"]
+script = ExtResource("1_4emef")
+
+[node name="blockbench_export" parent="." instance=ExtResource("1_y6vdj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06078589, 0, 0.08819699)
+
+[node name="Area3D" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3407927, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013793945, 0.17236328, 0)
+shape = SubResource("BoxShape3D_4emef")
+
+[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="."]
+
+[node name="RayCast3D" type="RayCast3D" parent="."]
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("3_b7qh7")
